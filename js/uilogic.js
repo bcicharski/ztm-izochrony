@@ -351,6 +351,18 @@ export function meetSummaryText({ heading, list, bothCount }) {
 }
 
 /**
+ * Opis mapy (#mapZoneDesc) przed wyliczeniem stref i po zmianie miasta, gdy warstwa
+ * stref jest wyczyszczona. Punkt jest wybrany od startu, więc tekst mówi tylko, że
+ * strefy nie są jeszcze wyliczone. Ten sam łańcuch stoi w index.html (test pilnuje zgodności).
+ */
+export const MAP_ZONE_DESC_PENDING = 'Strefy zasięgu są w trakcie wyliczania — opis pojawi się po zakończeniu.';
+
+/** Opis mapy: streszczenie stref, a w trybie „Spotkanie" dopisana linia spotkania (jeśli niepusta). */
+export function mapZoneDescText(zoneText, meetLine = '') {
+  return meetLine ? `${zoneText} ${meetLine}` : zoneText;
+}
+
+/**
  * Tekst zaproszenia do wklejenia w wiadomość (Z-071). Tryb „o godzinie" podaje
  * typ dnia i godzinę wyjścia z panelu; tryb ogólny godziny nie zna, więc jej
  * nie wymyśla. `url` to bieżący adres widoku — odbiorca zobaczy to samo.

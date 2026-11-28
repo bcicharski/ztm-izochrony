@@ -1255,3 +1255,32 @@ test('meetInviteText: tryb „ogólnie" nie podaje godziny ani typu dnia, adres 
   assert.equal(t, `Spotkajmy się przy: Dworzec. Dojazd: 13 min i 12 min. ${url}`);
   assert.doesNotMatch(t, /\d{2}:\d{2}|Dzień|~/);
 });
+
+// --- opis mapy #mapZoneDesc (Z-100) ---------------------------------------------
+
+test('#mapZoneDesc: tekst początkowy w index.html jest niepusty, zgodny z MAP_ZONE_DESC_PENDING i nie każe wskazywać punktu', async () => {
+  const { MAP_ZONE_DESC_PENDING } = await import('../js/uilogic.js');
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const m = html.match(/id="mapZoneDesc"[^>]*>([^<]*)</);
+  assert.ok(m && m[1].trim(), 'element #mapZoneDesc ma treść');
+  assert.equal(m[1].trim(), MAP_ZONE_DESC_PENDING); // jedno źródło: rozjazd HTML i stałej wywala test
+  assert.doesNotMatch(m[1], /nie wybrano/i);
+});
+
+test('mapZoneDescText: spotkanie dopisuje linię po streszczeniu stref, pusta lista zostawia same strefy', async () => {
+  const { mapZoneDescText, meetSummaryText } = await import('../js/uilogic.js');
+  const zones = zoneSummaryText({ statusText: 'S.', city: 'Gdańsk', reachable: 5, walkOnly: false, compare: false, hint: false });
+  const list = [{ name: 'Dworzec', aMin: 12, bMin: 15 }];
+  const line = meetSummaryText({ heading: 'H', list, bothCount: 7 });
+  const desc = mapZoneDescText(zones, line);
+  assert.ok(desc.startsWith(zones));
+  assert.ok(desc.endsWith(line));
+  assert.match(desc, /Dworzec/);
+  assert.equal(mapZoneDescText(zones, meetSummaryText({ heading: 'H', list: [], bothCount: 0 })), zones);
+  assert.equal(mapZoneDescText(zones), zones);
+});
+
+test('app.js: switchCity przywraca neutralny opis mapy obok czyszczenia warstwy stref', () => {
+  const src = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(src, /zones: null \}\);\s*\n\s*\$\('mapZoneDesc'\)\.textContent = MAP_ZONE_DESC_PENDING;/);
+});

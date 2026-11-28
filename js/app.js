@@ -10,7 +10,7 @@ import {
   warsawNow, dayTypeOf, defaultDayType, HHMM, fmtClock, fmtDate, parseUrlState, wantsMainEngine, buildQuery,
   accessIcons as accessIconsFor, statusLine, dayInfoView,
   engineLimits, limitsEnabled, limitsSummary, limitHints, emptyResultText,
-  geoErrorMessage, locateUnavailableReason, ADDRESS_QUERY_MIN, ADDRESS_QUERY_HINT, nearestCity, inBbox, shouldVibrate, loadErrorMessage, zoneSummaryText,
+  geoErrorMessage, locateUnavailableReason, ADDRESS_QUERY_MIN, ADDRESS_QUERY_HINT, nearestCity, inBbox, shouldVibrate, loadErrorMessage, zoneSummaryText, MAP_ZONE_DESC_PENDING, mapZoneDescText,
   esc, optionId, createAsyncCache, STOP_QUERY_MIN, normalizeStopQuery, searchStops, mergeSearchResults, delayCoverageText, safeNoteText,
   RECENT_POINTS_KEY, parseRecentPoints, pushRecentPoint, recentForCity, serializeRecentPoints,
   zonesToGeoJSON, exportFileName, shouldShowIntro,
@@ -1443,7 +1443,8 @@ async function recompute() {
         };
         announce(zoneSummaryText(zoneArgs));
         // opis mapy na żądanie: ta sama treść bez podpowiedzi, od razu (bez opóźnienia ogłoszenia)
-        $('mapZoneDesc').textContent = zoneSummaryText({ ...zoneArgs, hint: false });
+        const zoneDesc = zoneSummaryText({ ...zoneArgs, hint: false });
+        $('mapZoneDesc').textContent = zoneDesc;
         if (wantMeet) {
           lastMeet = msg.meet;
           meetSel = 0;
@@ -1452,6 +1453,8 @@ async function recompute() {
           if (msg.meet && !msg.meet.bothCount && (ul.maxTransfers != null || ul.maxWalkMin != null)) $('clearLimits').hidden = false;
           const line = msg.meet ? meetSummaryText({ heading: meetHeading(state.direction), list: msg.meet[state.meetCrit], bothCount: msg.meet.bothCount }) : '';
           if (line) announce(`${statusText(walkOnly)} ${line}`);
+          // opis mapy na żądanie obejmuje też znaczniki spotkania
+          $('mapZoneDesc').textContent = mapZoneDescText(zoneDesc, line);
         }
         refreshJourneyPopup();
         if (shouldVibrate({
@@ -1641,6 +1644,7 @@ function switchCity(key) {
   cityReady = false;
   computeSeq++; // spóźnione fazy poprzedniego miasta do kosza
   zoneLayer.update({ grid: null, contours: null, zones: null });
+  $('mapZoneDesc').textContent = MAP_ZONE_DESC_PENDING; // opis poprzedniego miasta nie opisuje już mapy
   setExportReady(null);
   dropCityCache(prev);
   loadCityAssets();

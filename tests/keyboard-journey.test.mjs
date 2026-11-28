@@ -127,7 +127,7 @@ test('Z-016: mapa ma opis stref na żądanie (#mapZoneDesc), canvas stref jest u
 });
 
 test('Z-016: opis mapy to zoneSummaryText bez podpowiedzi, aktualizowany bez opóźnienia', () => {
-  assert.match(app, /\$\('mapZoneDesc'\)\.textContent = zoneSummaryText\(\{ \.\.\.zoneArgs, hint: false \}\)/);
+  assert.match(app, /const zoneDesc = zoneSummaryText\(\{ \.\.\.zoneArgs, hint: false \}\);\s*\$\('mapZoneDesc'\)\.textContent = zoneDesc/);
   const z = { statusText: 'Zasięg.', city: 'Kraków', reachable: 42, walkOnly: false, compare: false, stats: null, showArea: false };
   const full = zoneSummaryText(z);
   const desc = zoneSummaryText({ ...z, hint: false });

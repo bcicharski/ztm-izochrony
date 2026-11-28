@@ -53,16 +53,6 @@ Data ustalenia: 2026-11-27 (zastępuje kolejność z 2026-11-24, zachowaną niż
 
 ## Nowe (bez projektu rozwiązania)
 
-### Z-100 [P3] Opis mapy zostaje nieaktualny przy zmianie kontekstu
-- Status: nowe
-- Zgłoszone: 2026-11-28 (zauważone przy Z-016; autor: nieznane)
-- Trudność: nieznana        Decyzja właściciela: nie
-- Problem: `#mapZoneDesc` odświeża się tylko w fazie `zones` wyliczenia, więc po zmianie kontekstu niesie treść poprzedniego wyliczenia. (a) Po zmianie miasta albo wyczyszczeniu punktu opis zostaje ostatnim wynikiem i nie wraca do tekstu początkowego. (b) W trybie „Spotkanie" opis streszcza strefy i nie wspomina wyniku spotkania. Dla czytnika ekranu to opis stanu, którego już nie ma. Nie regresja: przed Z-016 opisu nie było.
-- Dowód: `js/app.js:1446` (`$('mapZoneDesc').textContent = zoneSummaryText({ ...zoneArgs, hint: false })`) oraz gałęzie `announce(...)` w `if (wantMeet)` — stan po wdrożeniu Z-016, 2026-11-28.
-- Rozwiązanie: nieznane (projekt nie powstał). Do rozstrzygnięcia przed wdrożeniem, nie zakładać z góry: czy opis w trybie „Spotkanie" ma streszczać spotkanie, czy strefy są właściwą treścią także tam. Przypadek (a) jednoznaczny.
-- Pliki: js/app.js, index.html, tests/keyboard-journey.test.mjs.
-- Jak sprawdzić: test jednostkowy na powrót do tekstu początkowego po wyczyszczeniu punktu; odczyt DOM w przeglądarce po zmianie miasta. Niezweryfikowane: przypadek (b) nie odtworzony.
-
 ### Z-099 [P3] Wigilia w sobotę nie ostrzega o skróconym rozkładzie
 - Status: nowe
 - Zgłoszone: 2026-11-28 (zauważone przy Z-084; autor: nieznane)

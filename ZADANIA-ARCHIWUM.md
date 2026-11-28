@@ -12,6 +12,23 @@ wpisy poniżej zachowują dotychczasową kolejność).
 
 <!-- NOWE-ZROBIONE -->
 
+### Z-100 [P3] Opis mapy zostaje nieaktualny przy zmianie kontekstu
+- Status: nowe
+- Zgłoszone: 2026-11-28 (zauważone przy Z-016; autor: nieznane)
+- Trudność: nieznana        Decyzja właściciela: nie
+- Problem: `#mapZoneDesc` odświeża się tylko w fazie `zones` wyliczenia, więc po zmianie kontekstu niesie treść poprzedniego wyliczenia. (a) Po zmianie miasta albo wyczyszczeniu punktu opis zostaje ostatnim wynikiem i nie wraca do tekstu początkowego. (b) W trybie „Spotkanie" opis streszcza strefy i nie wspomina wyniku spotkania. Dla czytnika ekranu to opis stanu, którego już nie ma. Nie regresja: przed Z-016 opisu nie było.
+- Dowód: `js/app.js:1446` (`$('mapZoneDesc').textContent = zoneSummaryText({ ...zoneArgs, hint: false })`) oraz gałęzie `announce(...)` w `if (wantMeet)` — stan po wdrożeniu Z-016, 2026-11-28.
+- Rozwiązanie: nieznane (projekt nie powstał). Do rozstrzygnięcia przed wdrożeniem, nie zakładać z góry: czy opis w trybie „Spotkanie" ma streszczać spotkanie, czy strefy są właściwą treścią także tam. Przypadek (a) jednoznaczny.
+- Pliki: js/app.js, index.html, tests/keyboard-journey.test.mjs.
+- Jak sprawdzić: test jednostkowy na powrót do tekstu początkowego po wyczyszczeniu punktu; odczyt DOM w przeglądarce po zmianie miasta. Niezweryfikowane: przypadek (b) nie odtworzony.
+- Status końcowy: zrobione, 2026-11-28 (zamknięte przez kronikarza po wdrożeniu wątkiem głównym).
+- Sprostowanie karty (2026-11-28): karta wymieniała trzy przypadki starzenia się opisu, w tym „po wyczyszczeniu punktu". Takiej operacji w projekcie nie ma: `state.point` jest ustawiany przy starcie (`js/app.js:99`) i przy zmianie miasta (`js/app.js:1625`), a `setPoint` tylko go przesuwa. Człon pominięto świadomie. Błąd w karcie po stronie wątku głównego (karta oparta na raporcie wdrożeniowca z Z-016).
+- Faktycznie zmienione pliki: js/uilogic.js, index.html, js/app.js, tests/keyboard-journey.test.mjs, tests/uilogic.test.mjs (karta wymieniała trzy z pięciu; brakowało js/uilogic.js i tests/uilogic.test.mjs).
+- Wdrożenie: stała `MAP_ZONE_DESC_PENDING` i funkcja `mapZoneDescText` w `js/uilogic.js`; tekst początkowy `#mapZoneDesc` w `index.html` zmieniony na stan neutralny; `js/app.js` składa opis przez `mapZoneDescText` (w trybie „Spotkanie" z tą samą linią co `announce`); `switchCity` ustawia stan neutralny po wyczyszczeniu warstwy stref. Testy: 3 nowe w `tests/uilogic.test.mjs`; asercja z Z-016 w `tests/keyboard-journey.test.mjs` dostosowana do nowego kształtu kodu.
+- Znany koszt wzorca: trzeci test sprawdza kształt kodu `js/app.js` (funkcja `switchCity` nie jest eksportowana), nie zachowanie; psuje się przy nieszkodliwych zmianach w okolicy (raz już, przy tej zmianie).
+- Rozstrzygnięcie: tryb „Spotkanie" wywołany przez `?meet=1` bez drugiego punktu nie dostaje linii spotkania (nie ma jeszcze wyniku do opisania); panel pokazuje własny komunikat. Zachowanie poprawne, nie luka; nowego zadania nie zakładamy.
+- Niezweryfikowane: stan początkowy w działającej stronie (strona wyliczała się szybciej niż dało się odczytać DOM); odczyt prawdziwym czytnikiem ekranu.
+
 ### Z-016 [P2] Opisy ARIA dla warstwy stref na mapie
 - Status: nowe
 - Zgłoszone: 2026-11-16 (analityk); zawężone 2026-11-28 (kronikarz, decyzja właściciela)
