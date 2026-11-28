@@ -6,6 +6,13 @@ Utrzymuje ten plik wyłącznie agent `kronikarz`. Historia nie jest kasowana.
 ## W toku
 - Z-002 Mobile i PWA — etap: wdrożenie (etapy 1 i 2 wdrożone; etap 3, service worker, czeka na decyzję właściciela).
 - Z-023 Odświeżanie danych OSM — etap: wdrożenie (kroki 1–6 wdrożone 2026-11-27; krok 7, przełączenie bramki porównawczej w tryb blokujący, i pierwsze ręczne uruchomienie workflow przed nami; zadanie otwarte).
+## 2026-11-29
+### Naprawione
+- Z-099 Wigilia w sobotę i w niedzielę ostrzega o skróconym rozkładzie — ostrzeżenie pokazuje się, gdy wybrany typ dnia jest dzisiejszym, także wtedy, gdy Wigilia wypada w sobotę lub w niedzielę (dotąd tylko w dzień roboczy). Treść komunikatu: „Dziś Wigilia — komunikacja jedzie rozkładem skróconym, wyniki mogą odbiegać." (dopisek o dniu roboczym usunięty, typ dnia jest w polu „Dzień"). Zakres objął też niedzielę świadomie, zob. ZADANIA-ARCHIWUM.md, Z-099. (pliki: js/uilogic.js — `dayInfoView`, komentarz blokowy; testy: tests/uilogic.test.mjs, 2 nowe testy, 4 asercje; npm run check: tests 671 / suites 0 / pass 670 / fail 0 / cancelled 0 / skipped 1 / todo 0, exit code 0; lint `eslint js tools tests` bez błędów; nie sprawdzone w przeglądarce: wygląd w `#dayNote`, komunikat wywoływalny tylko 24 grudnia)
+
+### Wewnętrzne
+- Z-089 osadzanie strony w iframe przeniesione z kolejki do `ZADANIA-KIERUNKOWE.md` decyzją właściciela 2026-11-29 (kierunek rozwoju, nie poprawka). Numer bez zmian. Porządek w pamięci projektu; bez zmiany zachowania strony. (bez zmian w kodzie; `npm run check` nie uruchamiano, bo zmiana dotyczy tylko dokumentacji)
+
 ## 2026-11-28
 ### Dodane
 - Z-016 Opisy ARIA dla warstwy stref na mapie — mapa ma stały opis zasięgu na żądanie (`#mapZoneDesc`), więc czytnik ekranu może go odczytać w dowolnym momencie, nie tylko raz po wyliczeniu; canvas stref jest ukryty przed czytnikiem jako dekoracja. Opis mapy nie zmienia się przy zwijaniu panelu. SPROSTOWANIE: karta zawężona tego samego dnia twierdziła, że opisu nie ma; grep pokazał, że brakowało tylko tych dwóch rzeczy. (pliki: js/map.js — canvas stref `aria-hidden`; index.html — `#mapZoneDesc`; js/app.js — `aria-describedby`, `zoneArgs`; js/uilogic.js — `zoneSummaryText`, parametr `hint`; testy: tests/keyboard-journey.test.mjs, 2 nowe testy; npm run check: tests 666, pass 665, fail 0, cancelled 0, skipped 1; lint: `npx eslint .` bez wyjścia; sprawdzone w przeglądarce (odczyt DOM): atrybuty, tekst opisu po wyliczeniu, po zwinięciu panelu `#zoneSummary` zmienia się, a opis mapy zostaje; nie sprawdzone: opis przy włączonych statystykach, odczyt prawdziwym czytnikiem ekranu, tryby „Dwa punkty" i „Spotkanie")

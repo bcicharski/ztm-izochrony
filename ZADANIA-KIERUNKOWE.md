@@ -27,6 +27,11 @@ Każdy kierunek to osobny wpis z własnym numerem, nie worek. Właściciel, 2026
 
 ---
 
+### Z-089 [P3] Osadzanie strony w iframe
+- Na czym polega: udostępnienie strony do osadzenia w cudzej witrynie (iframe), żeby lokalny portal, blog o mieście albo strona pośrednika nieruchomości mogły mieć działające „Dokąd dojadę?" u siebie, bez przejścia użytkownika na naszą domenę. Technicznie wykonalne bez backendu, bo strona jest statyczna.
+- Skąd się wzięło: ustalenie `liczytokena` przy zamykaniu Z-015 (wykonalne statycznie); wydzielone z Z-015 przez kronikarza 2026-11-28 jako Z-089; przeniesione z kolejki do tego pliku decyzją właściciela 2026-11-29 (kierunek rozwoju produktu, nie poprawka jakości ani łatanie luki; nikt o osadzanie nie prosił; zadanie nie mogło wejść do wdrożenia bez decyzji właściciela).
+- Czego nie wiemy: trzy rzeczy do rozstrzygnięcia, zanim powstanie projekt. (1) Wygląd w małej ramce: panel sterowania zajmuje dziś połowę ekranu, więc w ramce 600×400 trzeba albo zwijać go domyślnie, albo zrobić uproszczony tryb (drugi layout do utrzymywania). (2) Czy w ramce widać źródło danych i autora: w ramce nie ma paska adresu, bez podpisu praca wygląda jak element cudzej strony; z podpisem i przyciskiem wsparcia zabiera miejsce w już ciasnej ramce. (3) Licznik wyświetleń: to jedyna sytuacja, w której liczba wyświetleń dałaby argument w rozmowie z przewoźnikiem, ale licznik oznacza usługę zewnętrzną albo serwer, czyli osobną decyzję łamiącą zasadę „zero zależności".
+
 ### Z-091 [P3] Wielojęzyczność interfejsu
 - Na czym polega: strona działa po polsku. Kierunek to możliwość wyboru języka interfejsu, żeby osoba nieczytająca po polsku mogła z niej korzystać.
 - Skąd się wzięło: wydzielone z Z-016 przy jego zawężeniu 2026-11-28; pierwotne zgłoszenie 2026-11-16 (analityk). Stan: `index.html:2` ma `lang="pl"`, nie ma mechanizmu wyboru języka.

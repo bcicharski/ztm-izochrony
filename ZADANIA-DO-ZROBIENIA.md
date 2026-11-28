@@ -53,17 +53,6 @@ Data ustalenia: 2026-11-27 (zastępuje kolejność z 2026-11-24, zachowaną niż
 
 ## Nowe (bez projektu rozwiązania)
 
-### Z-099 [P3] Wigilia w sobotę nie ostrzega o skróconym rozkładzie
-- Status: nowe
-- Zgłoszone: 2026-11-28 (zauważone przy Z-084; autor: nieznane)
-- Trudność: nieznane        Decyzja właściciela: nie
-- Problem: Wigilia wypadająca w sobotę daje rozkład sobotni i żadnego komunikatu, więc użytkownik nie dowiaduje się, że komunikacja jedzie wtedy rozkładem skróconym. W dzień roboczy taki komunikat jest, bo gałąź rozkładu skróconego w `dayInfoView` wymaga `todayDay === 'workday'`. To nie regresja: zachowanie takie samo przed zmianą Z-084.
-- Dowód: `js/uilogic.js`, `dayInfoView`, gałąź `n.todayShortened` (stan po wdrożeniu Z-084, 2026-11-28).
-- Rozwiązanie: nieznane (projekt nie powstał).
-- Wycena: Wigilia w sobotę wypada rzadko; najbliższa po 2026 to 2033-12-24 (2026-12-24 to czwartek).
-- Pliki: js/uilogic.js, tests/uilogic.test.mjs.
-- Jak sprawdzić: test jednostkowy `dayInfoView` na dacie 2022-12-24 albo 2033-12-24 z wybranym rozkładem sobotnim.
-
 ### Z-090 [P1] Olsztyn i Opole kończą rozkład 2026-11-30
 - Status: nowe
 - Zgłoszone: 2026-11-28 (kronikarz; wydzielone z Z-051 przy jego zamknięciu)
@@ -74,16 +63,6 @@ Data ustalenia: 2026-11-27 (zastępuje kolejność z 2026-11-24, zachowaną niż
 - Pliki: data/cities.json, tools/fetch-feeds.mjs, data/olsztyn/meta.json, data/opole/meta.json.
 - Jak sprawdzić: po przebiegu 2026-11-30 odczytać `feedEndDate` w obu `meta.json`; po 2026-12-01 sprawdzić ostrzeżenie `#dataWarn` dla obu miast. Niezweryfikowane: przebieg automatu jeszcze nie nastąpił.
 - Termin przeglądu: 2026-11-30, po przebiegu automatu.
-
-### Z-089 [P3] Osadzanie strony w iframe
-- Status: nowe
-- Zgłoszone: 2026-11-28 (kronikarz; wydzielone z Z-015 przy jego zamknięciu; ustalenie `liczytokena`)
-- Trudność: nieznane        Decyzja właściciela: tak (bez niej nie zaczynamy — zmienia kierunek produktu)
-- Problem: stronę da się technicznie udostępnić do osadzenia w cudzej witrynie (iframe) bez backendu, ale to nowy sposób używania serwisu, a nie poprawka. Zmienia, gdzie strona się pokazuje. Do rozstrzygnięcia przez właściciela: wygląd w małej ramce, licznik odwiedzin, czy w ramce ma być widoczne źródło danych i przycisk wsparcia.
-- Dowód: ustalenie z Z-015 (wykonalne statycznie, `liczytokena`).
-- Rozwiązanie: nieznane (brak projektu; najpierw decyzja właściciela).
-- Pliki: nieznane.
-- Jak sprawdzić: nieznane (do ustalenia po decyzji).
 
 ### Z-055 [P1] Gorzów: żywe źródło rozkładu po 2026-12-30
 - Status: nowe

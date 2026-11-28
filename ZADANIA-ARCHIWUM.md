@@ -12,6 +12,25 @@ wpisy poniżej zachowują dotychczasową kolejność).
 
 <!-- NOWE-ZROBIONE -->
 
+### Z-099 [P3] Wigilia w sobotę nie ostrzega o skróconym rozkładzie
+- Status: nowe
+- Zgłoszone: 2026-11-28 (zauważone przy Z-084; autor: nieznane)
+- Trudność: nieznane        Decyzja właściciela: nie
+- Problem: Wigilia wypadająca w sobotę daje rozkład sobotni i żadnego komunikatu, więc użytkownik nie dowiaduje się, że komunikacja jedzie wtedy rozkładem skróconym. W dzień roboczy taki komunikat jest, bo gałąź rozkładu skróconego w `dayInfoView` wymaga `todayDay === 'workday'`. To nie regresja: zachowanie takie samo przed zmianą Z-084.
+- Dowód: `js/uilogic.js`, `dayInfoView`, gałąź `n.todayShortened` (stan po wdrożeniu Z-084, 2026-11-28).
+- Rozwiązanie: nieznane (projekt nie powstał).
+- Wycena: Wigilia w sobotę wypada rzadko; najbliższa po 2026 to 2033-12-24 (2026-12-24 to czwartek).
+- Pliki: js/uilogic.js, tests/uilogic.test.mjs.
+- Jak sprawdzić: test jednostkowy `dayInfoView` na dacie 2022-12-24 albo 2033-12-24 z wybranym rozkładem sobotnim.
+- Trudność wg karty wdrożenia: S (2026-11-29).
+- Status końcowy: zrobione 2026-11-29 (zamknięte przez kronikarza po wdrożeniu wątkiem głównym).
+- Wdrożenie: zewnętrzny warunek w `dayInfoView` to `n.todayHoliday && mode === 'time'`; gałąź skróconego rozkładu ma warunek `day === todayDay` (dawniej `todayDay === 'workday' && day === 'workday'`); warunek `todayDay !== 'sunday'` przeniesiony do gałęzi świątecznej, która zachowuje dotychczasowe zachowanie. Komentarz blokowy nad funkcją opisuje też Wigilię.
+- Zakres szerszy niż karta (świadomie): karta mówiła o Wigilii w sobotę. Wdrożenie objęło też Wigilię w niedzielę, bo to ta sama luka (skrócony rozkład bez ostrzeżenia), w tej samej gałęzi tej samej funkcji, a najbliższa Wigilia w niedzielę wypada wcześniej niż sobotnia (2028-12-24 wobec 2033-12-24). Osobne zadanie dałoby drugą kartę, drugi przegląd i drugi commit za jedną linię warunku.
+- Rozstrzygnięcie treści komunikatu: komunikat nie podaje już nazwy typu dnia. Nowy tekst: `Dziś Wigilia — komunikacja jedzie rozkładem skróconym, wyniki mogą odbiegać.` (nazwa święta z `n.todayHoliday`). Dawny dopisek „wyniki dla dnia roboczego mogą odbiegać" usunięto, bo typ dnia jest widoczny w polu „Dzień", a wersja z nazwą dnia wymagałaby odmiany przez przypadki tylko po to, żeby powtórzyć informację z sąsiedniego pola. Gdyby ktoś chciał ją przywrócić, musi dołożyć odmianę („dla dnia roboczego" / „dla soboty" / „dla niedzieli"), bo `SUMMARY_DAY` w `js/uilogic.js` trzyma mianowniki. Komunikat o święcie z rozkładem niedzielnym bez zmian.
+- Testy: 2 nowe testy z `Z-099` w nazwie w `tests/uilogic.test.mjs`, 4 asercje. `js/app.js` nie zmieniany.
+- npm run check (przebieg wątku głównego, 2026-11-29, nie przebieg wdrożeniowca; jeden przebieg, bez blokad): tests 671 / suites 0 / pass 670 / fail 0 / cancelled 0 / skipped 1 / todo 0, exit code 0; lint `eslint js tools tests` bez błędów.
+- Niezweryfikowane: wygląd komunikatu w `#dayNote` na żywej stronie. Komunikat da się wywołać tylko wtedy, gdy dzisiejsza data to 24 grudnia, więc podglądu w przeglądarce nie było. Pokrywa to logika testowana jednostkowo.
+
 ### Z-100 [P3] Opis mapy zostaje nieaktualny przy zmianie kontekstu
 - Status: nowe
 - Zgłoszone: 2026-11-28 (zauważone przy Z-016; autor: nieznane)

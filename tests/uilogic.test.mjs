@@ -302,6 +302,19 @@ test('dayInfoView: rozkład skrócony nie proponuje niedzieli', () => {
   assert.match(v.text, /^Dziś Wigilia — komunikacja jedzie rozkładem skróconym/);
 });
 
+test('dayInfoView: Wigilia w sobotę i w niedzielę → ostrzeżenie o skróconym rozkładzie (Z-099)', () => {
+  const n = { ...noNotice, todayHoliday: 'Wigilia', todayShortened: true };
+  const re = /^Dziś Wigilia — komunikacja jedzie rozkładem skróconym, wyniki mogą odbiegać\.$/;
+  assert.match(dayInfoView(n, { ...ctx, day: 'saturday', todayDay: 'saturday' }).text, re);
+  assert.match(dayInfoView(n, { ...ctx, day: 'sunday', todayDay: 'sunday' }).text, re);
+  assert.equal(dayInfoView(n, { ...ctx, day: 'sunday', todayDay: 'saturday' }).text, '');
+});
+
+test('dayInfoView: święto inne niż Wigilia w niedzielę nadal milczy (Z-099)', () => {
+  const n = { ...noNotice, todayHoliday: 'Wielkanoc', todayShortened: false };
+  assert.equal(dayInfoView(n, { ...ctx, day: 'sunday', todayDay: 'sunday' }).text, '');
+});
+
 test('dayInfoView: rozbieżność reżimu — wakacyjny i szkolny, z datą lub bez', () => {
   const summer = dayInfoView({ ...noNotice, regime: 'summer', regimeMismatch: true, date: '20260715' }, ctx);
   assert.equal(summer.feedDateNote, ' (rozkład wakacyjny)');

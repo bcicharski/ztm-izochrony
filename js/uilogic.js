@@ -413,15 +413,17 @@ export function zoneSummaryText({ statusText, city, reachable, walkOnly, compare
  * (`defaultDayType`); komunikat tłumaczy dlaczego i działa bez stanu: pokazuje
  * się, gdy dziś jest takie święto, a wybrany jest rozkład niedzielny (także po
  * odświeżeniu, gdy adres niesie `day=sunday`). Wybór dnia roboczego — z adresu
- * albo ręczny — zostaje bez komentarza. Tylko w trybie z godziną: tryb ogólny
- * liczy zawsze na dniu roboczym.
+ * albo ręczny — zostaje bez komentarza. Wigilia (`todayShortened`) nie zmienia
+ * typu dnia, więc ostrzeżenie o skróconym rozkładzie pokazuje się, gdy wybrany
+ * typ dnia jest dzisiejszym — także w sobotę i w niedzielę (Z-099). Tylko
+ * w trybie z godziną: tryb ogólny liczy zawsze na dniu roboczym.
  */
 export function dayInfoView(n, { day, todayDay, mode = 'time' }) {
   const parts = [];
-  if (n.todayHoliday && todayDay !== 'sunday' && mode === 'time') {
+  if (n.todayHoliday && mode === 'time') {
     if (n.todayShortened) {
-      if (todayDay === 'workday' && day === 'workday') parts.push(`Dziś ${n.todayHoliday} — komunikacja jedzie rozkładem skróconym, wyniki dla dnia roboczego mogą odbiegać.`);
-    } else if (day === 'sunday') {
+      if (day === todayDay) parts.push(`Dziś ${n.todayHoliday} — komunikacja jedzie rozkładem skróconym, wyniki mogą odbiegać.`);
+    } else if (todayDay !== 'sunday' && day === 'sunday') {
       parts.push(`Dziś święto (${n.todayHoliday}) — komunikacja jedzie rozkładem niedzielnym, więc wybrano niedzielę. Dzień roboczy możesz wskazać w polu „Dzień”.`);
     }
   }
