@@ -12,6 +12,17 @@ wpisy poniżej zachowują dotychczasową kolejność).
 
 <!-- NOWE-ZROBIONE -->
 
+### Z-016 [P2] Opisy ARIA dla warstwy stref na mapie
+- Status: nowe
+- Zgłoszone: 2026-11-16 (analityk); zawężone 2026-11-28 (kronikarz, decyzja właściciela)
+- Trudność: nieznana        Decyzja właściciela: nieznane
+- Problem: warstwa stref na mapie nie ma opisu dla czytnika ekranu. Etykiety stref są tylko w legendzie.
+- Dowód: `js/app.js:838` — etykiety stref są wyłącznie w legendzie; sama warstwa stref na mapie nie ma opisu ARIA (stan sprawdzony 2026-11-21).
+- Rozwiązanie: nieznane (projekt nie powstał; trudność do ustalenia przy wycenie, bez przypisywania S na podstawie tego wpisu).
+- Pliki: js/app.js, index.html.
+- Jak sprawdzić: nieznane (do ustalenia przy wdrożeniu). Pełna historia sprzed zawężenia: ZADANIA-ARCHIWUM.md, „Historia wpisów skróconych w kolejce" (Z-016, 2026-11-28). Wydzielone kierunki: Z-091 (wielojęzyczność), Z-092 (wysoki kontrast stref) — ZADANIA-KIERUNKOWE.md.
+- Status końcowy: zrobione 2026-11-28. SPROSTOWANIE: opis z karty („warstwa stref na mapie nie ma opisu… etykiety są tylko w legendzie") był nieprawdziwy już przy zawężaniu tego samego dnia. Stan przed zleceniem (zmierzony grepem): `#zoneSummary` istniał (Z-045) i ogłaszał zasięg z opóźnieniem 1 s; legenda miała `aria-label` na komórce pasma; mapa miała `aria-label` z opisem klawiatury (`MAP_ARIA_LABEL`). Brakowały dwie wąskie rzeczy: stały opis na żądanie (`#mapZoneDesc`) i ukrycie canvasu stref przed czytnikiem. Obie wdrożono (CHANGELOG, 2026-11-28). Niezweryfikowane: opis przy włączonych statystykach w przeglądarce (pokrywają testy); odczyt prawdziwym czytnikiem ekranu (sprawdzono atrybuty DOM); tryby „Dwa punkty" i „Spotkanie".
+
 ### Z-084 [P3] Święto wypadające w sobotę nie przełącza rozkładu na niedzielny
 - Status: nowe
 - Zgłoszone: 2026-11-27 (nieznane)

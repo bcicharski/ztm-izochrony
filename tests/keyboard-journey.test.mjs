@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isJourneyKey, MAP_ARIA_LABEL, MAP_KEY_HINT } from '../js/uilogic.js';
+import { isJourneyKey, MAP_ARIA_LABEL, MAP_KEY_HINT, zoneSummaryText } from '../js/uilogic.js';
 import { BANDS } from '../js/isochrone.js';
 
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
@@ -115,4 +115,26 @@ test('Schowek: link i zaproszenie idą przez jedną copyText z awaryjnym polem #
   assert.equal((app.match(/copyText\(/g) ?? []).length, 3, 'definicja + link + zaproszenie');
   assert.match(app, /meetInviteText\(\{[\s\S]*?url: location\.href/);
   assert.match(app, /okText: 'Zaproszenie skopiowane do schowka\.'/);
+});
+
+test('Z-016: mapa ma opis stref na żądanie (#mapZoneDesc), canvas stref jest ukryty przed czytnikiem', () => {
+  assert.match(app, /mapEl\.setAttribute\('aria-describedby', 'mapZoneDesc'\)/);
+  assert.match(html, /<p[^>]*class="sr-only"[^>]*id="mapZoneDesc"[^>]*>[^<]{10,}<\/p>/);
+  assert.equal((html.match(/id="mapZoneDesc"/g) || []).length, 1);
+  assert.match(read('../js/map.js'), /_canvas = L\.DomUtil\.create\('canvas', 'zone-canvas[^']*'\);\s*this\._canvas\.setAttribute\('aria-hidden', 'true'\)/);
+  // opis nie jest regionem na żądanie podmienianym komunikatem o panelu
+  assert.doesNotMatch(html, /id="mapZoneDesc"[^>]*(role|aria-live)/);
+});
+
+test('Z-016: opis mapy to zoneSummaryText bez podpowiedzi, aktualizowany bez opóźnienia', () => {
+  assert.match(app, /\$\('mapZoneDesc'\)\.textContent = zoneSummaryText\(\{ \.\.\.zoneArgs, hint: false \}\)/);
+  const z = { statusText: 'Zasięg.', city: 'Kraków', reachable: 42, walkOnly: false, compare: false, stats: null, showArea: false };
+  const full = zoneSummaryText(z);
+  const desc = zoneSummaryText({ ...z, hint: false });
+  assert.ok(desc.length > 0);
+  assert.ok(full.startsWith(desc.replace(/\.$/, '')), 'opis = podsumowanie bez zdania-podpowiedzi');
+  assert.doesNotMatch(desc, /Pokaż statystyki/);
+  // ze statystykami oba teksty są identyczne
+  const withStats = { ...z, stats: [{ label: '10 min', maxKm: 2.5, areaPct: 3 }], showArea: true };
+  assert.equal(zoneSummaryText({ ...withStats, hint: false }), zoneSummaryText(withStats));
 });

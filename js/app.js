@@ -987,6 +987,7 @@ const mapKeyHint = $('mapKeyHint');
 const mapKeyStatus = $('mapKeyStatus');
 mapEl.setAttribute('role', 'group');
 mapEl.setAttribute('aria-label', MAP_ARIA_LABEL);
+mapEl.setAttribute('aria-describedby', 'mapZoneDesc'); // opis stref na żądanie (osobny od regionu #zoneSummary)
 mapKeyHint.textContent = MAP_KEY_HINT;
 mapEl.addEventListener('blur', () => { mapKeyHint.textContent = MAP_KEY_HINT; });
 
@@ -1436,10 +1437,13 @@ async function recompute() {
           ? (limitText ?? 'Brak przystanków w zasięgu — wybierz punkt bliżej miasta.')
           : statusText(walkOnly);
         $('clearLimits').hidden = !limitText;
-        announce(zoneSummaryText({
+        const zoneArgs = {
           statusText: statusText(walkOnly), city: cityCfg().name, reachable: msg.reachable,
           walkOnly, compare: state.compare, stats: msg.stats, showArea: state.walk || walkOnly, ...ul,
-        }));
+        };
+        announce(zoneSummaryText(zoneArgs));
+        // opis mapy na żądanie: ta sama treść bez podpowiedzi, od razu (bez opóźnienia ogłoszenia)
+        $('mapZoneDesc').textContent = zoneSummaryText({ ...zoneArgs, hint: false });
         if (wantMeet) {
           lastMeet = msg.meet;
           meetSel = 0;

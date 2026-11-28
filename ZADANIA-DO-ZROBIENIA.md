@@ -11,7 +11,7 @@ Stary backlog `zadania.md` to archiwum, tylko do czytania.
 
 ## Wskaźniki (aktualizuje kronikarz)
 
-- Najwyższy użyty numer: Z-099 (następne zadanie dostaje Z-100).
+- Najwyższy użyty numer: Z-100 (następne zadanie dostaje Z-101).
 - Ostatnia analiza: nieznane (pierwsza fala po migracji ustawi datę i hash commita; `analityk` skanuje przyrostowo od tego commita).
 
 ## Kolejność ustalona z właścicielem
@@ -53,6 +53,16 @@ Data ustalenia: 2026-11-27 (zastępuje kolejność z 2026-11-24, zachowaną niż
 
 ## Nowe (bez projektu rozwiązania)
 
+### Z-100 [P3] Opis mapy zostaje nieaktualny przy zmianie kontekstu
+- Status: nowe
+- Zgłoszone: 2026-11-28 (zauważone przy Z-016; autor: nieznane)
+- Trudność: nieznana        Decyzja właściciela: nie
+- Problem: `#mapZoneDesc` odświeża się tylko w fazie `zones` wyliczenia, więc po zmianie kontekstu niesie treść poprzedniego wyliczenia. (a) Po zmianie miasta albo wyczyszczeniu punktu opis zostaje ostatnim wynikiem i nie wraca do tekstu początkowego. (b) W trybie „Spotkanie" opis streszcza strefy i nie wspomina wyniku spotkania. Dla czytnika ekranu to opis stanu, którego już nie ma. Nie regresja: przed Z-016 opisu nie było.
+- Dowód: `js/app.js:1446` (`$('mapZoneDesc').textContent = zoneSummaryText({ ...zoneArgs, hint: false })`) oraz gałęzie `announce(...)` w `if (wantMeet)` — stan po wdrożeniu Z-016, 2026-11-28.
+- Rozwiązanie: nieznane (projekt nie powstał). Do rozstrzygnięcia przed wdrożeniem, nie zakładać z góry: czy opis w trybie „Spotkanie" ma streszczać spotkanie, czy strefy są właściwą treścią także tam. Przypadek (a) jednoznaczny.
+- Pliki: js/app.js, index.html, tests/keyboard-journey.test.mjs.
+- Jak sprawdzić: test jednostkowy na powrót do tekstu początkowego po wyczyszczeniu punktu; odczyt DOM w przeglądarce po zmianie miasta. Niezweryfikowane: przypadek (b) nie odtworzony.
+
 ### Z-099 [P3] Wigilia w sobotę nie ostrzega o skróconym rozkładzie
 - Status: nowe
 - Zgłoszone: 2026-11-28 (zauważone przy Z-084; autor: nieznane)
@@ -84,16 +94,6 @@ Data ustalenia: 2026-11-27 (zastępuje kolejność z 2026-11-24, zachowaną niż
 - Rozwiązanie: nieznane (brak projektu; najpierw decyzja właściciela).
 - Pliki: nieznane.
 - Jak sprawdzić: nieznane (do ustalenia po decyzji).
-
-### Z-016 [P2] Opisy ARIA dla warstwy stref na mapie
-- Status: nowe
-- Zgłoszone: 2026-11-16 (analityk); zawężone 2026-11-28 (kronikarz, decyzja właściciela)
-- Trudność: nieznana        Decyzja właściciela: nieznane
-- Problem: warstwa stref na mapie nie ma opisu dla czytnika ekranu. Etykiety stref są tylko w legendzie.
-- Dowód: `js/app.js:838` — etykiety stref są wyłącznie w legendzie; sama warstwa stref na mapie nie ma opisu ARIA (stan sprawdzony 2026-11-21).
-- Rozwiązanie: nieznane (projekt nie powstał; trudność do ustalenia przy wycenie, bez przypisywania S na podstawie tego wpisu).
-- Pliki: js/app.js, index.html.
-- Jak sprawdzić: nieznane (do ustalenia przy wdrożeniu). Pełna historia sprzed zawężenia: ZADANIA-ARCHIWUM.md, „Historia wpisów skróconych w kolejce" (Z-016, 2026-11-28). Wydzielone kierunki: Z-091 (wielojęzyczność), Z-092 (wysoki kontrast stref) — ZADANIA-KIERUNKOWE.md.
 
 ### Z-055 [P1] Gorzów: żywe źródło rozkładu po 2026-12-30
 - Status: nowe

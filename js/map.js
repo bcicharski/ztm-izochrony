@@ -159,6 +159,7 @@ export const ZoneLayer = L.Layer.extend({
   onAdd(map) {
     this._map = map;
     this._canvas = L.DomUtil.create('canvas', 'zone-canvas leaflet-zoom-hide');
+    this._canvas.setAttribute('aria-hidden', 'true'); // dekoracja; opis stref czyta się z #mapZoneDesc
     map.getPanes().overlayPane.appendChild(this._canvas);
     this._buffer = document.createElement('canvas');
     map.on('moveend zoomend resize', this._redraw, this);

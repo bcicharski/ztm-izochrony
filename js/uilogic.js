@@ -374,8 +374,9 @@ const plComma = (n, digits = 1) => n.toFixed(digits).replace('.', ',');
  * (liczba przystanków), `stats` (wiersze jak w tabeli; tylko gdy włączone
  * „Pokaż statystyki" i nie ma porównania), nazwa miasta i `statusText`.
  * `showArea` — czy w tabeli widać kolumnę „% miasta".
+ * `hint: false` pomija zdanie-podpowiedź o statystykach (opis mapy na żądanie, #mapZoneDesc).
  */
-export function zoneSummaryText({ statusText, city, reachable, walkOnly, compare, stats, showArea, maxTransfers = null, maxWalkMin = null }) {
+export function zoneSummaryText({ statusText, city, reachable, walkOnly, compare, stats, showArea, maxTransfers = null, maxWalkMin = null, hint = true }) {
   if (reachable === 0 && !walkOnly) {
     return emptyResultText({ reachable, maxTransfers, maxWalkMin }) ?? 'Brak przystanków w zasięgu — wybierz punkt bliżej miasta.';
   }
@@ -390,8 +391,8 @@ export function zoneSummaryText({ statusText, city, reachable, walkOnly, compare
     const range = bands.length ? ` Zasięg w linii prostej od punktu: ${bands.join(', ')}.` : '';
     return `${head}${range} Przystanków w zasięgu: ${reachable}.`;
   }
-  const hint = compare ? '' : ' Włącz „Pokaż statystyki", aby usłyszeć zasięgi w kilometrach.';
-  return `${head} Przystanków w zasięgu: ${reachable}.${hint}`;
+  const tip = compare || !hint ? '' : ' Włącz „Pokaż statystyki", aby usłyszeć zasięgi w kilometrach.';
+  return `${head} Przystanków w zasięgu: ${reachable}.${tip}`;
 }
 
 /**
