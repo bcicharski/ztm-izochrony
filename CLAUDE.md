@@ -61,6 +61,8 @@ npm run serve
   Szukaj po identyfikatorze `Z-NNN` albo słowie kluczowym. Wyjątek: właściciel wprost każe.
   Jedyny plik pamięci, który wolno czytać w całości, to aktywna kolejka
   `ZADANIA-DO-ZROBIENIA.md`.
+- **Nigdy bez wyraźnej prośby właściciela:** `ZADANIA-KIERUNKOWE.md`. Nie czytaj go
+  przy planowaniu fali i nie bierz z niego zadań z własnej inicjatywy.
 - Wynik testów przycinaj: `npm run check 2>&1 | tail -40`.
 - Podgląd w przeglądarce: odczyt DOM i wyliczonych stylów zamiast zrzutów ekranu,
   o ile pytanie nie jest czysto wizualne.
@@ -163,6 +165,7 @@ Jeden plik ma jednego właściciela — żeby zapisy się nie nadpisywały.
 | `ZADANIA-DO-ZROBIENIA.md` | **tylko** `kronikarz` |
 | `ZADANIA-ARCHIWUM.md` | **tylko** `kronikarz` |
 | `CHANGELOG.md` | **tylko** `kronikarz` |
+| `ZADANIA-KIERUNKOWE.md` | **tylko** `kronikarz` |
 | `README.md`, `CURRENT_STATE.md` | `wdrozeniowiec`, gdy zmieniło się zachowanie strony |
 | `zadania.md` | nikt — archiwum, tylko do czytania |
 | `CLAUDE.md`, `.claude/agents/*` | tylko na wyraźną prośbę właściciela |
@@ -177,7 +180,7 @@ już zrobionej albo świadomie odrzuconej.
 
 ---
 
-## 5. Pamięć projektu: trzy pliki
+## 5. Pamięć projektu: cztery pliki
 
 ### `ZADANIA-DO-ZROBIENIA.md` — aktywna kolejka (mały, wolno czytać w całości)
 Sekcje: `W toku`, `Zaprojektowane`, `Nowe`. Zadania z trwałymi identyfikatorami
@@ -196,6 +199,23 @@ Co wdrożono i nad czym trwa praca. Najnowsze na górze. Sekcja `## W toku` plus
 sekcje z datami ISO i podziałem: `Dodane`, `Zmienione`, `Naprawione`, `Usunięte`,
 `Wewnętrzne`. Każdy wpis wdrożenia podaje `Z-NNN`, efekt dla użytkownika,
 zmienione pliki, testy i dosłowny wynik `npm run check`.
+
+### `ZADANIA-KIERUNKOWE.md` — kierunki na przyszłość (tylko na prośbę właściciela)
+Pojedyncze, nazwane kierunki rozwoju projektu: rzeczy, które nie poprawiają
+jakości produktu dziś i nie łatają żadnej luki. Nie jest to kolejka pracy.
+
+- **Odczyt tylko na wyraźną prośbę właściciela.** Nie przy planowaniu fali,
+  nie „przy okazji", nigdy jako źródło zadań z własnej inicjatywy.
+- Numeracja `Z-NNN` jest wspólna z pozostałymi plikami, więc wpis przeniesiony
+  stąd do kolejki zachowuje numer. Wskaźnik „najwyższy użyty numer" jest jeden
+  dla całego projektu i mieszka w nagłówku `ZADANIA-DO-ZROBIENIA.md`.
+- Wpis trafia do `ZADANIA-DO-ZROBIENIA.md` **wyłącznie decyzją właściciela**.
+- Kierunek, który wyjdzie w toku prac, **proponuje się** właścicielowi do zapisania
+  tutaj — zamiast dokładać go do aktywnej kolejki albo gubić w czacie.
+- Gdy aktywna kolejka zostanie zamknięta albo praktycznie zamknięta (zostaną w niej
+  tylko zadania czekające na czas, na przewoźnika albo na decyzję właściciela),
+  **przypomnij właścicielowi o tym pliku**. To jedyny moment, w którym wolno
+  wspomnieć o nim bez pytania.
 
 Historia nie jest kasowana. Dokładne szablony: `.claude/agents/kronikarz.md`.
 

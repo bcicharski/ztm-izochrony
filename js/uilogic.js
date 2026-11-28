@@ -45,15 +45,16 @@ export function warsawNow(date = new Date()) {
 export const dayTypeOf = weekday => (weekday === 0 ? 'sunday' : weekday === 6 ? 'saturday' : 'workday');
 
 /**
- * Domyślny typ dnia na dziś (Z-037): z dnia tygodnia, ale w święto ustawowo
- * wolne wypadające w dzień roboczy — niedzielny (komunikacja jedzie wtedy jak
- * w niedzielę). Wigilia ma rozkład skrócony, nie niedzielny, więc zostaje
- * roboczy; sobota zostaje sobotą. `?day=` w adresie wygrywa — nadpisuje stan
- * po tej funkcji (app.js).
+ * Domyślny typ dnia na dziś (Z-037, Z-084): z dnia tygodnia, ale w święto
+ * ustawowo wolne wypadające w dzień roboczy albo w sobotę — niedzielny
+ * (komunikacja jedzie wtedy jak w niedzielę; święta mają pierwszeństwo przed
+ * sobotami). Wigilia ma rozkład skrócony, nie niedzielny, więc zostaje taka,
+ * jaka jest z dnia tygodnia (sobota albo robocza). Niedziela zostaje niedzielą.
+ * `?day=` w adresie wygrywa — nadpisuje stan po tej funkcji (app.js).
  */
 export function defaultDayType(weekday, ymd) {
   const base = dayTypeOf(weekday);
-  if (base !== 'workday') return base;
+  if (base === 'sunday') return base;
   return holidayName(ymd) && ymd.slice(4) !== '1224' ? 'sunday' : base;
 }
 
@@ -395,7 +396,7 @@ export function zoneSummaryText({ statusText, city, reachable, walkOnly, compare
 
 /**
  * Stopka i komunikat #dayNote z wyniku `dayDataNotice` (calendar.js).
- * W święto w dzień roboczy typ dnia ustawia się sam na niedzielny
+ * W święto w dzień roboczy albo w sobotę typ dnia ustawia się sam na niedzielny
  * (`defaultDayType`); komunikat tłumaczy dlaczego i działa bez stanu: pokazuje
  * się, gdy dziś jest takie święto, a wybrany jest rozkład niedzielny (także po
  * odświeżeniu, gdy adres niesie `day=sunday`). Wybór dnia roboczego — z adresu
@@ -404,9 +405,9 @@ export function zoneSummaryText({ statusText, city, reachable, walkOnly, compare
  */
 export function dayInfoView(n, { day, todayDay, mode = 'time' }) {
   const parts = [];
-  if (n.todayHoliday && todayDay === 'workday' && mode === 'time') {
+  if (n.todayHoliday && todayDay !== 'sunday' && mode === 'time') {
     if (n.todayShortened) {
-      if (day === 'workday') parts.push(`Dziś ${n.todayHoliday} — komunikacja jedzie rozkładem skróconym, wyniki dla dnia roboczego mogą odbiegać.`);
+      if (todayDay === 'workday' && day === 'workday') parts.push(`Dziś ${n.todayHoliday} — komunikacja jedzie rozkładem skróconym, wyniki dla dnia roboczego mogą odbiegać.`);
     } else if (day === 'sunday') {
       parts.push(`Dziś święto (${n.todayHoliday}) — komunikacja jedzie rozkładem niedzielnym, więc wybrano niedzielę. Dzień roboczy możesz wskazać w polu „Dzień”.`);
     }

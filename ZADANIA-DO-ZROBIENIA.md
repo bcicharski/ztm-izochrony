@@ -1,6 +1,7 @@
 # Zadania do zrobienia
 
 Aktywna kolejka pracy agentów: `w toku`, `zaprojektowane`, `nowe`. Utrzymuje ją wyłącznie agent `kronikarz`.
+Kierunki rozwoju na przyszłość są w `ZADANIA-KIERUNKOWE.md` — **tylko na wyraźną prośbę właściciela**, nie czytać przy planowaniu fali.
 Zamknięte zadania (`zrobione`, `odrzucone`) i pełne historie skróconych wpisów są w `ZADANIA-ARCHIWUM.md`
 — **tego pliku nie czyta się w całości**, tylko `Grep` po identyfikatorze.
 Identyfikatory `Z-NNN` są trwałe — numer nigdy nie jest używany ponownie.
@@ -10,7 +11,7 @@ Stary backlog `zadania.md` to archiwum, tylko do czytania.
 
 ## Wskaźniki (aktualizuje kronikarz)
 
-- Najwyższy użyty numer: Z-090 (następne zadanie dostaje Z-091).
+- Najwyższy użyty numer: Z-099 (następne zadanie dostaje Z-100).
 - Ostatnia analiza: nieznane (pierwsza fala po migracji ustawi datę i hash commita; `analityk` skanuje przyrostowo od tego commita).
 
 ## Kolejność ustalona z właścicielem
@@ -30,22 +31,11 @@ Data ustalenia: 2026-11-27 (zastępuje kolejność z 2026-11-24, zachowaną niż
   - Z-087 — ZROBIONE 2026-11-27 (wpis w „Zrobione"). Z-088 — ZAMKNIĘTE 2026-11-27 jako zamierzone, bez zmiany zachowania (wpis w „Zrobione").
   - Z-007 — ZROBIONE 2026-11-27 (wpis w „Zrobione"; luka 2 wdrożona 2026-11-21, luka 3 odrzucona, luka 1 wdrożona 2026-11-27).
 - Wstrzymane (nie pominięte; właściciel wymienił je 2026-11-24 jako ważne w drugiej kolejności, nic tego nie odwołało; w zleceniu z 2026-11-27 ich nie ma):
-  - Z-038 — czeka na decyzję właściciela: treść prawna banera zgody, nie wolno jej zmieniać bez jego słowa.
-  - Z-009 — czeka na adresy profili społecznościowych od właściciela; bez nich nie ma czego wstawić.
+  - Z-038 — ZAMKNIĘTE 2026-11-28 jako odrzucone: zostaje obecna treść banera zgody (decyzja właściciela; wpis w „Odrzucone").
+  - Z-009 — ZAMKNIĘTE 2026-11-28 jako zrobione (adres profilu LinkedIn od właściciela; wpis w „Zrobione").
 - Poprzednia kolejność (2026-11-24, zastąpiona): Z-079 (zrobione), Z-003, Z-037; następnie Z-013, Z-038, Z-009.
 
 ## W toku
-
-### Z-009 [P2] Stopka i onboarding
-- Status: w toku
-- Zgłoszone: 2026-11-16 (analityk)
-- Problem: z pierwotnego zakresu zostało jedno — odnośniki do profili społecznościowych w stopce. **Czeka na dane od właściciela**: adresów profili nie ma nigdzie w repozytorium, więc nie zaczynać tego zadania bez nich. (Stan sprawdzony w kodzie 2026-11-17; zrobione części opisano niżej.)
-- Dowód: nieznane.
-- Wdrożone 2026-11-16 (część D, wskazówka przy pierwszej wizycie): blok z trzema krokami, przyciskiem „Rozumiem" i linkiem „Pełna pomoc" w panelu, wariant niemodalny (`showModal()` odrzucone, bo czyniłoby pasek zgody `#consentBar` nieklikalnym). Znika po „Rozumiem" albo po pierwszym wskazaniu punktu i nie wraca. Warunek `shouldShowIntro({ seen, consentPending, pointFromUrl })` w `js/uilogic.js`; klucz `seen-intro`; brak pamięci = wskazówka wraca przy każdej wizycie, ale znika po pierwszej interakcji. Zmierzone: 155 px wysokości przy 800 px szerokości, 138 px przy 360 px.
-- Zrobione poza częścią D: kontakt w stopce już istniał (`index.html`, `mailto:Bartosz@excelninja.pro`); przycisk wsparcia zrobiono w Z-065 (ikona ☕ w nagłówku panelu, widoczna także przy zwiniętym panelu; pełny link „Podoba się? Postaw kawę" w sekcji „Dane i kontakt"; zarzut „za nisko" nieaktualny); samouczek w trzech krokach to część D tego zadania (wskazówka przy pierwszej wizycie, wyżej).
-- Pozostaje: odnośniki do profili społecznościowych w stopce — **czeka na dane od właściciela** (adresy profili). Nie zaczynać bez nich.
-- Pliki: index.html, css/style.css, js/app.js, js/uilogic.js.
-- Niezweryfikowane: nieznane.
 
 ### Z-023 [P2] Odświeżanie danych OSM
 - Status: w toku (kroki 1–6 wdrożone 2026-11-27; krok 7 i pierwsze ręczne uruchomienie workflow przed nami)
@@ -62,6 +52,17 @@ Data ustalenia: 2026-11-27 (zastępuje kolejność z 2026-11-24, zachowaną niż
 ## Zaprojektowane (gotowe do wdrożenia)
 
 ## Nowe (bez projektu rozwiązania)
+
+### Z-099 [P3] Wigilia w sobotę nie ostrzega o skróconym rozkładzie
+- Status: nowe
+- Zgłoszone: 2026-11-28 (zauważone przy Z-084; autor: nieznane)
+- Trudność: nieznane        Decyzja właściciela: nie
+- Problem: Wigilia wypadająca w sobotę daje rozkład sobotni i żadnego komunikatu, więc użytkownik nie dowiaduje się, że komunikacja jedzie wtedy rozkładem skróconym. W dzień roboczy taki komunikat jest, bo gałąź rozkładu skróconego w `dayInfoView` wymaga `todayDay === 'workday'`. To nie regresja: zachowanie takie samo przed zmianą Z-084.
+- Dowód: `js/uilogic.js`, `dayInfoView`, gałąź `n.todayShortened` (stan po wdrożeniu Z-084, 2026-11-28).
+- Rozwiązanie: nieznane (projekt nie powstał).
+- Wycena: Wigilia w sobotę wypada rzadko; najbliższa po 2026 to 2033-12-24 (2026-12-24 to czwartek).
+- Pliki: js/uilogic.js, tests/uilogic.test.mjs.
+- Jak sprawdzić: test jednostkowy `dayInfoView` na dacie 2022-12-24 albo 2033-12-24 z wybranym rozkładem sobotnim.
 
 ### Z-090 [P1] Olsztyn i Opole kończą rozkład 2026-11-30
 - Status: nowe
@@ -84,29 +85,15 @@ Data ustalenia: 2026-11-27 (zastępuje kolejność z 2026-11-24, zachowaną niż
 - Pliki: nieznane.
 - Jak sprawdzić: nieznane (do ustalenia po decyzji).
 
-### Z-014 [P2] Funkcje analityczne i produktowe
+### Z-016 [P2] Opisy ARIA dla warstwy stref na mapie
 - Status: nowe
-- Zgłoszone: 2026-11-16 (analityk)
-- Problem: brak dostępności adresu z POI/GUS, mapy cieplnej, osi czasu z animacją, porównania przed/po oraz kolejnych miast i kolei regionalnych.
-- Dowód: nieznane.
-- Pliki: nieznane.
-
-### Z-016 [P2] Wielojęzyczność, ARIA stref, płynne przejścia i wysoki kontrast stref
-- Status: nowe
-- Zgłoszone: 2026-11-16 (analityk)
-- Problem: brak wielojęzyczności, opisów ARIA dla stref, płynnych przejść i wariantu wysokiego kontrastu stref.
-- Dowód: stan sprawdzony 2026-11-21 — wielojęzyczność: `index.html:2` ma `lang="pl"`, nie ma mechanizmu wyboru języka; ARIA stref: etykiety są tylko w legendzie (`js/app.js:838`), warstwa stref na mapie nie ma opisu; wysoki kontrast: brak `prefers-contrast` w css/style.css; płynne przejścia: istnieje obsługa `prefers-reduced-motion` (`css/style.css:1415`), zakres „płynnych przejść" w opisie nie jest zdefiniowany.
-- Tryb ciemny (2026-11-21): zrobiony w Z-044, patrz wpis Z-044 w sekcji „Zrobione". Mapa i kolory pasm świadomie zostały jasne. „Wariant wysokiego kontrastu stref" z tego zadania to nadal otwarta, osobna sprawa; nie jest tym samym co tryb ciemny.
-- Pliki: css/style.css, index.html, js/app.js.
-
-### Z-038 [P2] Skrócony tekst banera zgody (decyzja właściciela)
-- Status: nowe
-- Zgłoszone: nieznane
-- Problem: obecny tekst: „Strona korzysta z Google Analytics (anonimowe statystyki) oraz reklam Google — pliki cookie zapisywane tylko po zgodzie." Propozycja: „Używamy cookies Google (statystyki, reklamy) — tylko po zgodzie." Skróciłoby baner na telefonie ze 129 do ok. 105 px. To treść prawna, więc decyzja należy do właściciela.
-- Dowód: nieznane.
-- Przegląd (2026-11-17): tekst banera zależy od decyzji o AdSense (Z-064); jeśli reklamy znikną, zdanie o reklamach przestaje być prawdziwe. Wymaga przeglądu przez właściciela.
-- Z-064 (2026-11-17): częściowo wykonane — zdanie o reklamach znikło z banera, który jest krótszy o ten człon. Nowa treść dosłownie: „Strona korzysta z Google Analytics (anonimowe statystyki) — pliki cookie zapisywane tylko po zgodzie." Propozycja z tego wpisu nie została przyjęta dosłownie. Nie zamknięte.
-- Pliki: index.html.
+- Zgłoszone: 2026-11-16 (analityk); zawężone 2026-11-28 (kronikarz, decyzja właściciela)
+- Trudność: nieznana        Decyzja właściciela: nieznane
+- Problem: warstwa stref na mapie nie ma opisu dla czytnika ekranu. Etykiety stref są tylko w legendzie.
+- Dowód: `js/app.js:838` — etykiety stref są wyłącznie w legendzie; sama warstwa stref na mapie nie ma opisu ARIA (stan sprawdzony 2026-11-21).
+- Rozwiązanie: nieznane (projekt nie powstał; trudność do ustalenia przy wycenie, bez przypisywania S na podstawie tego wpisu).
+- Pliki: js/app.js, index.html.
+- Jak sprawdzić: nieznane (do ustalenia przy wdrożeniu). Pełna historia sprzed zawężenia: ZADANIA-ARCHIWUM.md, „Historia wpisów skróconych w kolejce" (Z-016, 2026-11-28). Wydzielone kierunki: Z-091 (wielojęzyczność), Z-092 (wysoki kontrast stref) — ZADANIA-KIERUNKOWE.md.
 
 ### Z-055 [P1] Gorzów: żywe źródło rozkładu po 2026-12-30
 - Status: nowe
@@ -124,11 +111,3 @@ Data ustalenia: 2026-11-27 (zastępuje kolejność z 2026-11-24, zachowaną niż
   - Martwy adres `mzk-gorzow` w `cities.json` zostaje jako prowizoryczna zapora; zdejmiemy go dopiero przy wpinaniu nowego źródła.
   - Właściciel dostał 2026-11-23 gotowy draft pisma do MZK z prośbą o paczkę obejmującą dłuższy okres albo o stały adres najnowszego pliku. Pismo NIE zostało wysłane; decyzja i wysyłka należą do właściciela.
 - Pliki: data/cities.json, tools/fetch-feeds.mjs (gałąź BIP, jeśli wpinane), tests/fetch-feeds.test.mjs.
-
-### Z-084 [P3] Święto wypadające w sobotę nie przełącza rozkładu na niedzielny
-- Status: nowe
-- Zgłoszone: 2026-11-27 (nieznane)
-- Problem: po wdrożeniu Z-037 święto w dzień roboczy przełącza rozkład na niedzielny, ale święto wypadające w sobotę zostaje sobotą. To zachowanie sprzed zmiany, nierozstrzygnięte. Do ustalenia: czy w sobotnie święto komunikacja jedzie rozkładem sobotnim czy niedzielnym. To pytanie o teren, nie o kod, i prawdopodobnie odpowiedź zależy od miasta.
-- Dowód: znalezione przy Z-037. Numer linii: nieznany.
-- Pliki: js/uilogic.js.
-

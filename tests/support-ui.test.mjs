@@ -193,3 +193,14 @@ test('baner zgody: przycisk polityki po zdaniu, zdanie i przyciski bez zmian, to
   assert.match(css, /\.consent \.link-btn:focus-visible/);
   assert.ok(!/reklam/i.test(html));
 });
+
+test('Z-009: stopka ma link do LinkedIn — zewnętrzny, z nazwą dostępną, po mailu i przed polityką prywatności', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const footer = html.match(/<footer class="credits">[\s\S]*?<\/footer>/)[0];
+  const a = footer.match(/<a href="https:\/\/www\.linkedin\.com\/in\/bartoszcicharski\/"[^>]*>/)[0];
+  assert.match(a, /target="_blank"/);
+  assert.match(a, /rel="noopener"/);
+  assert.match(a, /aria-label="[^"]*nowej karcie"/);
+  assert.ok(footer.indexOf('mailto:') < footer.indexOf('linkedin.com'));
+  assert.ok(footer.indexOf('linkedin.com') < footer.indexOf('privacyOpen'));
+});

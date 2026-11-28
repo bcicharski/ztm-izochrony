@@ -281,12 +281,20 @@ test('defaultDayType: święto w dzień roboczy → niedziela; zwykły czwartek 
   assert.equal(defaultDayType(1, '20260406'), 'sunday');   // Poniedziałek Wielkanocny
 });
 
-test('defaultDayType: niedziela-święto, sobota-święto i Wigilia nie dają niespodzianek', () => {
+test('defaultDayType: niedziela-święto, sobota-święto i Wigilia', () => {
   assert.equal(defaultDayType(0, '20260405'), 'sunday');   // Wielkanoc, niedziela
-  assert.equal(defaultDayType(6, '20260815'), 'saturday'); // Wniebowzięcie w sobotę
+  assert.equal(defaultDayType(6, '20260815'), 'sunday');   // Wniebowzięcie w sobotę: święto ma pierwszeństwo (Z-084)
+  assert.equal(defaultDayType(6, '20261128'), 'saturday'); // zwykła sobota
+  assert.equal(defaultDayType(6, '20221224'), 'saturday'); // Wigilia w sobotę: rozkład skrócony, zostaje sobotą
   assert.equal(defaultDayType(4, '20261224'), 'workday');  // Wigilia: rozkład skrócony, nie niedzielny
   assert.equal(defaultDayType(1, '20301125'), 'workday');
   assert.equal(defaultDayType(4, '20300620'), 'sunday');   // Boże Ciało 2030 — święta ruchome bez końca listy
+});
+
+test('dayInfoView: święto w sobotę + niedziela → wyjaśnienie (Z-084)', () => {
+  const n = { ...noNotice, todayHoliday: 'Wniebowzięcie NMP', todayShortened: false };
+  assert.match(dayInfoView(n, { ...ctx, day: 'sunday', todayDay: 'saturday' }).text, /Dziś święto/);
+  assert.equal(dayInfoView(n, { ...ctx, day: 'saturday', todayDay: 'saturday' }).text, '');
 });
 
 test('dayInfoView: rozkład skrócony nie proponuje niedzieli', () => {

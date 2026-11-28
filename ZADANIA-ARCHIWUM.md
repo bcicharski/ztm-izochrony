@@ -12,6 +12,26 @@ wpisy poniżej zachowują dotychczasową kolejność).
 
 <!-- NOWE-ZROBIONE -->
 
+### Z-084 [P3] Święto wypadające w sobotę nie przełącza rozkładu na niedzielny
+- Status: nowe
+- Zgłoszone: 2026-11-27 (nieznane)
+- Problem: po wdrożeniu Z-037 święto w dzień roboczy przełącza rozkład na niedzielny, ale święto wypadające w sobotę zostaje sobotą. To zachowanie sprzed zmiany, nierozstrzygnięte. Do ustalenia: czy w sobotnie święto komunikacja jedzie rozkładem sobotnim czy niedzielnym. To pytanie o teren, nie o kod, i prawdopodobnie odpowiedź zależy od miasta.
+- Dowód: znalezione przy Z-037. Numer linii: nieznany.
+- Pliki: js/uilogic.js.
+- Status końcowy: zrobione 2026-11-28 — zmienione zachowanie. Decyzja właściciela 2026-11-28, dosłownie: „jeśli święto jest w sobotę - rozkład świąteczny (święta mają pierwszeństwo przed sobotami)". Wdrożone: `js/uilogic.js`, `defaultDayType` — wczesny powrót zawężony z `base !== 'workday'` do `base === 'sunday'`, więc sobota trafia do sprawdzenia święta; wyjątek dla Wigilii (`1224`) bez zmian; komentarz nad funkcją poprawiony. `dayInfoView` — warunek „Dziś święto…" zmieniony na `todayDay !== 'sunday'`; gałąź rozkładu skróconego wymaga `todayDay === 'workday'`. Testy: `tests/uilogic.test.mjs` — 1 nowy test `dayInfoView` i 3 asercje w teście `defaultDayType`. Istniejąca asercja `defaultDayType(6, '20260815')` oczekiwała `saturday`; zmieniono ją na `sunday`. To zmiana oczekiwania zgodna z decyzją właściciela, nie naprawa testu. Ustalenie: komunikat „Rozkład z dnia świątecznego (…)" opiera się na dacie wzorcowej w feedzie, nie na dniu tygodnia, więc dla świątecznej soboty działał poprawnie i nie wymagał zmiany. Niezweryfikowane w przeglądarce: zachowanie dla świątecznej soboty (dziś zwykła sobota, data nie została podmieniona przed załadowaniem modułu); pokrywają to testy na prawdziwych datach z `js/calendar.js`: 2026-08-15 i 2022-12-24. `npm run check`: tests 664, pass 663, fail 0, cancelled 0, skipped 1, lint bez błędów.
+
+### Z-009 [P2] Stopka i onboarding
+- Status: w toku
+- Zgłoszone: 2026-11-16 (analityk)
+- Problem: z pierwotnego zakresu zostało jedno — odnośniki do profili społecznościowych w stopce. **Czeka na dane od właściciela**: adresów profili nie ma nigdzie w repozytorium, więc nie zaczynać tego zadania bez nich. (Stan sprawdzony w kodzie 2026-11-17; zrobione części opisano niżej.)
+- Dowód: nieznane.
+- Wdrożone 2026-11-16 (część D, wskazówka przy pierwszej wizycie): blok z trzema krokami, przyciskiem „Rozumiem" i linkiem „Pełna pomoc" w panelu, wariant niemodalny (`showModal()` odrzucone, bo czyniłoby pasek zgody `#consentBar` nieklikalnym). Znika po „Rozumiem" albo po pierwszym wskazaniu punktu i nie wraca. Warunek `shouldShowIntro({ seen, consentPending, pointFromUrl })` w `js/uilogic.js`; klucz `seen-intro`; brak pamięci = wskazówka wraca przy każdej wizycie, ale znika po pierwszej interakcji. Zmierzone: 155 px wysokości przy 800 px szerokości, 138 px przy 360 px.
+- Zrobione poza częścią D: kontakt w stopce już istniał (`index.html`, `mailto:Bartosz@excelninja.pro`); przycisk wsparcia zrobiono w Z-065 (ikona ☕ w nagłówku panelu, widoczna także przy zwiniętym panelu; pełny link „Podoba się? Postaw kawę" w sekcji „Dane i kontakt"; zarzut „za nisko" nieaktualny); samouczek w trzech krokach to część D tego zadania (wskazówka przy pierwszej wizycie, wyżej).
+- Pozostaje: odnośniki do profili społecznościowych w stopce — **czeka na dane od właściciela** (adresy profili). Nie zaczynać bez nich.
+- Pliki: index.html, css/style.css, js/app.js, js/uilogic.js.
+- Niezweryfikowane: nieznane.
+- Status końcowy: zrobione 2026-11-28 — całe zadanie zamknięte. Części: (1) wskazówka przy pierwszej wizycie — wdrożona 2026-11-16 (część D); (2) kontakt w stopce — istniał wcześniej (`mailto`), bez zmian; (3) przycisk wsparcia — zrobiony w Z-065 (☕ w nagłówku panelu, „Postaw kawę" w sekcji „Dane i kontakt"); (4) linki społecznościowe w stopce — podano jeden adres profilu, LinkedIn; wdrożony 2026-11-28 w `index.html` (`target="_blank"`, `rel="noopener"`, `aria-label` z informacją o nowej karcie). Testy: `tests/support-ui.test.mjs` — 1 nowy test. Sprawdzone w przeglądarce przy 360 px: stopka bez poziomego przewijania (`scrollWidth` 328 = `clientWidth` 328), link 42,8 × 16 px. Niezweryfikowane: widoczny focus linku przy nawigacji klawiaturą (domyślny pierścień przeglądarki, jak przy `mailto`). `npm run check`: tests 664, pass 663, fail 0, cancelled 0, skipped 1, lint bez błędów.
+
 ### Z-051 [P1] Rozkład Opola kończy się 2026-11-16
 - Status: w toku
 - Zgłoszone: 2026-11-16 (nieznane)
@@ -849,6 +869,19 @@ Pułapki do wdrożenia:
 
 <!-- NOWE-ODRZUCONE -->
 
+### Z-038 [P2] Skrócony tekst banera zgody (decyzja właściciela)
+- Status: nowe
+- Zgłoszone: nieznane
+- Problem: obecny tekst: „Strona korzysta z Google Analytics (anonimowe statystyki) oraz reklam Google — pliki cookie zapisywane tylko po zgodzie." Propozycja: „Używamy cookies Google (statystyki, reklamy) — tylko po zgodzie." Skróciłoby baner na telefonie ze 129 do ok. 105 px. To treść prawna, więc decyzja należy do właściciela.
+- Dowód: nieznane.
+- Przegląd (2026-11-17): tekst banera zależy od decyzji o AdSense (Z-064); jeśli reklamy znikną, zdanie o reklamach przestaje być prawdziwe. Wymaga przeglądu przez właściciela.
+- Z-064 (2026-11-17): częściowo wykonane — zdanie o reklamach znikło z banera, który jest krótszy o ten człon. Nowa treść dosłownie: „Strona korzysta z Google Analytics (anonimowe statystyki) — pliki cookie zapisywane tylko po zgodzie." Propozycja z tego wpisu nie została przyjęta dosłownie. Nie zamknięte.
+- Pliki: index.html.
+- Status końcowy: odrzucone 2026-11-28 (zamknięte; propozycja skrócenia nie została przyjęta).
+- Decyzja właściciela (2026-11-28, dosłownie): „Z-038: zostaje, jak jest".
+- Obowiązująca treść banera zgody (bez zmian): „Strona korzysta z Google Analytics (anonimowe statystyki) — pliki cookie zapisywane tylko po zgodzie."
+- Uwaga: pierwotna propozycja była już nieaktualna, bo zdanie o reklamach zniknęło z banera razem z AdSense (Z-064). Treść prawna — zmiana wraca wyłącznie decyzją właściciela.
+
 ### Z-001 [P1] Certyfikowany CMP (Consent Mode v2)
 - Status: odrzucone
 - Zgłoszone: 2026-11-16 (analityk)
@@ -960,6 +993,29 @@ Pułapki do wdrożenia:
 ## Historia wpisów skróconych w kolejce
 
 <!-- NOWA-HISTORIA -->
+
+### Z-014 — pełny wpis z 2026-11-28 (zamknięty jako worek; rozbity na kierunki, nie odrzucony merytorycznie)
+- Status końcowy: zamknięte 2026-11-28. Nie odrzucone merytorycznie — wpis był listą życzeń bez dowodu i projektu, więc rozbito go na pojedyncze kierunki, każdy z własnym numerem, w `ZADANIA-KIERUNKOWE.md`: Z-093 (mapa cieplna zasięgu), Z-094 (oś czasu z animacją; ujęte też „płynne przejścia" z dawnego Z-016), Z-095 (porównanie przed i po), Z-096 (dostępność celów z danych publicznych), Z-097 (kolejne miasta), Z-098 (koleje regionalne).
+- Pełny tekst przed zamknięciem:
+
+### Z-014 [P2] Funkcje analityczne i produktowe
+- Status: nowe
+- Zgłoszone: 2026-11-16 (analityk)
+- Problem: brak dostępności adresu z POI/GUS, mapy cieplnej, osi czasu z animacją, porównania przed/po oraz kolejnych miast i kolei regionalnych.
+- Dowód: nieznane.
+- Pliki: nieznane.
+
+### Z-016 — pełny wpis z 2026-11-28 (sprzed zawężenia; treść dosłowna)
+- Status końcowy: zawężone 2026-11-28 do opisów ARIA dla warstwy stref na mapie (wpis pozostaje w kolejce pod tym numerem). Wydzielone: Z-091 (wielojęzyczność), Z-092 (wysoki kontrast stref) — `ZADANIA-KIERUNKOWE.md`. „Płynne przejścia" ujęte w Z-094 (dawny Z-014, oś czasu).
+- Pełny tekst przed zawężeniem:
+
+### Z-016 [P2] Wielojęzyczność, ARIA stref, płynne przejścia i wysoki kontrast stref
+- Status: nowe
+- Zgłoszone: 2026-11-16 (analityk)
+- Problem: brak wielojęzyczności, opisów ARIA dla stref, płynnych przejść i wariantu wysokiego kontrastu stref.
+- Dowód: stan sprawdzony 2026-11-21 — wielojęzyczność: `index.html:2` ma `lang="pl"`, nie ma mechanizmu wyboru języka; ARIA stref: etykiety są tylko w legendzie (`js/app.js:838`), warstwa stref na mapie nie ma opisu; wysoki kontrast: brak `prefers-contrast` w css/style.css; płynne przejścia: istnieje obsługa `prefers-reduced-motion` (`css/style.css:1415`), zakres „płynnych przejść" w opisie nie jest zdefiniowany.
+- Tryb ciemny (2026-11-21): zrobiony w Z-044, patrz wpis Z-044 w sekcji „Zrobione". Mapa i kolory pasm świadomie zostały jasne. „Wariant wysokiego kontrastu stref" z tego zadania to nadal otwarta, osobna sprawa; nie jest tym samym co tryb ciemny.
+- Pliki: css/style.css, index.html, js/app.js.
 
 ### Z-023 — pełny wpis z 2026-11-27 (skrócony w kolejce; treść dosłowna sprzed skrócenia)
 ### Z-023 [P2] Odświeżanie danych OSM
