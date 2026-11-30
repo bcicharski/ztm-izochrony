@@ -1,27 +1,27 @@
 {
   "city": "lublin",
-  "generated": "2026-11-23T13:31:28.030Z",
-  "feedEndDate": "20270129",
+  "generated": "2026-11-30T15:08:27.173Z",
+  "feedEndDate": "20270301",
   "dates": {
-    "workday": "20261124",
-    "saturday": "20261128",
-    "sunday": "20261129"
+    "workday": "20261201",
+    "saturday": "20261205",
+    "sunday": "20261206"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261124",
+      "date": "20261201",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261128",
+      "date": "20261205",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261129",
+      "date": "20261206",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -76,6 +76,7 @@
     "55": "55",
     "57": "57",
     "70": "70",
+    "72": "72",
     "73": "73",
     "74": "74",
     "78": "78",
@@ -108,40 +109,40 @@
     "Zie": "Zielona"
   },
   "counts": {
-    "stops": 1316,
-    "routes": 75,
-    "transfers": 3351,
+    "stops": 1336,
+    "routes": 76,
+    "transfers": 3385,
     "days": {
       "workday": {
-        "patterns": 707,
-        "trips": 5095,
-        "bytes": 415083,
+        "patterns": 704,
+        "trips": 5099,
+        "bytes": 416246,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 452,
+        "patterns": 453,
         "trips": 3006,
-        "bytes": 233466,
+        "bytes": 235064,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 362,
         "trips": 2202,
-        "bytes": 197388,
+        "bytes": 198900,
         "overtaking": 0
       }
     }
   },
   "grid": {
     "outsideStops": 10,
-    "outsideShare": 0.0076,
+    "outsideShare": 0.0075,
     "maxOutsideKm": 2.1
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 72,
+    "routesTotal": 76,
     "keys": 0,
-    "updated": "20261123",
+    "updated": "20261130",
     "source": null
   }
 }

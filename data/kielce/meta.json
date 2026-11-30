@@ -1,27 +1,27 @@
 {
   "city": "kielce",
-  "generated": "2026-11-23T13:28:31.498Z",
+  "generated": "2026-11-30T15:05:07.898Z",
   "feedEndDate": "20261231",
   "dates": {
-    "workday": "20261124",
-    "saturday": "20261128",
-    "sunday": "20261129"
+    "workday": "20261201",
+    "saturday": "20261205",
+    "sunday": "20261206"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261124",
+      "date": "20261201",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261128",
+      "date": "20261205",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261129",
+      "date": "20261206",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -81,47 +81,48 @@
     "0W": "0W",
     "0Z": "0Z",
     "F": "F",
-    "H1": "H1",
-    "H2": "H2",
     "N1": "N1",
     "N2": "N2",
+    "S1": "S1",
+    "S2": "S2",
+    "S3": "S3",
     "Z": "Z"
   },
   "counts": {
-    "stops": 1351,
-    "routes": 53,
-    "transfers": 3133,
+    "stops": 1352,
+    "routes": 56,
+    "transfers": 3127,
     "days": {
       "workday": {
-        "patterns": 353,
-        "trips": 2676,
-        "bytes": 307046,
+        "patterns": 359,
+        "trips": 2682,
+        "bytes": 308283,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 268,
-        "trips": 1490,
-        "bytes": 202971,
+        "patterns": 270,
+        "trips": 1492,
+        "bytes": 203296,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 249,
         "trips": 1238,
-        "bytes": 191692,
+        "bytes": 191415,
         "overtaking": 0
       }
     }
   },
   "grid": {
-    "outsideStops": 35,
-    "outsideShare": 0.0259,
-    "maxOutsideKm": 4
+    "outsideStops": 37,
+    "outsideShare": 0.0274,
+    "maxOutsideKm": 5825.4
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 51,
+    "routesTotal": 56,
     "keys": 0,
-    "updated": "20261123",
+    "updated": "20261130",
     "source": null
   }
 }

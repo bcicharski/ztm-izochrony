@@ -1,27 +1,27 @@
 {
   "city": "poznan",
-  "generated": "2026-11-23T13:31:23.076Z",
-  "feedEndDate": "20261205",
+  "generated": "2026-11-30T15:08:22.746Z",
+  "feedEndDate": "20261218",
   "dates": {
-    "workday": "20261124",
-    "saturday": "20261128",
-    "sunday": "20261129"
+    "workday": "20261201",
+    "saturday": "20261205",
+    "sunday": "20261206"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261124",
+      "date": "20261201",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261128",
+      "date": "20261205",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261129",
+      "date": "20261206",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -49,6 +49,7 @@
     "17": "17",
     "18": "18",
     "92": "92",
+    "96": "96",
     "97": "97",
     "121": "121",
     "122": "122",
@@ -243,50 +244,50 @@
     "886": "886",
     "890": "890",
     "893": "893",
+    "899": "899",
     "901": "901",
     "902": "902",
     "904": "904",
     "905": "905",
     "907": "907",
     "911": "911",
-    "PKS": "PKS",
     "T7": "T7"
   },
   "counts": {
-    "stops": 3351,
-    "routes": 219,
-    "transfers": 9316,
+    "stops": 3346,
+    "routes": 220,
+    "transfers": 9299,
     "days": {
       "workday": {
-        "patterns": 1104,
-        "trips": 12074,
-        "bytes": 808181,
+        "patterns": 1097,
+        "trips": 12049,
+        "bytes": 806579,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 612,
-        "trips": 7988,
-        "bytes": 588903,
+        "patterns": 604,
+        "trips": 7855,
+        "bytes": 587004,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 595,
-        "trips": 6928,
-        "bytes": 556944,
+        "patterns": 252,
+        "trips": 1443,
+        "bytes": 373762,
         "overtaking": 0
       }
     }
   },
   "grid": {
     "outsideStops": 106,
-    "outsideShare": 0.0316,
+    "outsideShare": 0.0317,
     "maxOutsideKm": 16.8
   },
   "delays": {
     "routes": 157,
-    "routesTotal": 213,
-    "keys": 4006,
-    "updated": "20261123",
+    "routesTotal": 220,
+    "keys": 4030,
+    "updated": "20261130",
     "source": "gtfsrt"
   }
 }

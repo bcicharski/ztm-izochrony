@@ -1,27 +1,27 @@
 {
   "city": "krakow",
-  "generated": "2026-11-23T13:31:10.890Z",
-  "feedEndDate": "20261223",
+  "generated": "2026-11-30T15:08:12.795Z",
+  "feedEndDate": "20261230",
   "dates": {
-    "workday": "20261124",
-    "saturday": "20261128",
-    "sunday": "20261129"
+    "workday": "20261201",
+    "saturday": "20261205",
+    "sunday": "20261206"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261124",
+      "date": "20261201",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261128",
+      "date": "20261205",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261129",
+      "date": "20261206",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -205,12 +205,14 @@
     "578": "578",
     "601": "601",
     "603": "603",
+    "604": "604",
     "605": "605",
     "608": "608",
     "609": "609",
     "610": "610",
     "611": "611",
     "612": "612",
+    "618": "618",
     "662": "662",
     "664": "664",
     "669": "669",
@@ -230,6 +232,7 @@
     "AR_BUS": "ZKA AR",
     "IC_EC": "EC",
     "IC_EIC": "EIC",
+    "IC_EIC_BUS": "ZKA EIC",
     "IC_EIP": "EIP",
     "IC_IC": "IC",
     "IC_ICN": "ICN",
@@ -254,12 +257,10 @@
     "KD_D5": "D5",
     "KD_D6": "D6",
     "KD_D60": "D60",
-    "KD_D60_BUS": "ZKA D60",
     "KD_D61": "D61",
     "KD_D62": "D62",
     "KD_D64": "D64",
     "KD_D66": "D66",
-    "KD_D6_BUS": "ZKA D6",
     "KD_D7": "D7",
     "KD_D70": "D70",
     "KD_D71": "D71",
@@ -288,6 +289,7 @@
     "KML_K71P_BUS": "ZKA K71P",
     "KML_K71_BUS": "ZKA K71",
     "KML_K7P": "K7P",
+    "KML_M7": "M7",
     "KML_SKA1": "SKA1",
     "KML_SKA2": "SKA2",
     "KML_SKA2_BUS": "ZKA SKA2",
@@ -335,6 +337,7 @@
     "KM_RL_BUS": "ZL",
     "KM_ZL": "ZL",
     "KS": "KŚ",
+    "KS_BUS": "ZKA KŚ",
     "KS_S1": "S1",
     "KS_S13": "S13",
     "KS_S17": "S17",
@@ -401,6 +404,7 @@
     "PR_K7P": "K7P",
     "PR_K7P_BUS": "ZKA K7P",
     "PR_K7_BUS": "ZKA K7",
+    "PR_PKA": "PKA",
     "PR_PKM1": "PKM1",
     "PR_PKM1_BUS": "ZKA PKM1",
     "PR_PKM4": "PKM4",
@@ -408,9 +412,12 @@
     "PR_PM_R12": "R12",
     "PR_PM_R13": "R13",
     "PR_PM_R14": "R14",
+    "PR_PM_R17_BUS": "ZKA R17",
     "PR_PM_R20": "R20",
     "PR_PM_R3": "R3",
     "PR_PM_R7": "R7",
+    "PR_PM_R8_BUS": "ZKA R8",
+    "PR_PM_R9_BUS": "ZKA R9",
     "PR_PM_RE3": "RE3",
     "PR_PM_RE7": "RE7",
     "PR_PM_S2": "S2",
@@ -420,6 +427,7 @@
     "PR_RP_BUS": "ZKA REG P",
     "PR_SKA2": "SKA2",
     "PR_SKA3": "SKA3",
+    "PR_SKA3_BUS": "ZKA SKA3",
     "PR_ZP_S1": "S1",
     "PR_ZP_S2": "S2",
     "PR_ZP_S3": "S3",
@@ -464,26 +472,26 @@
     "route_958": "17"
   },
   "counts": {
-    "stops": 4389,
-    "routes": 227,
-    "transfers": 17987,
+    "stops": 4390,
+    "routes": 229,
+    "transfers": 17995,
     "days": {
       "workday": {
         "patterns": 667,
         "trips": 16784,
-        "bytes": 954109,
+        "bytes": 954511,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 613,
-        "trips": 10349,
-        "bytes": 775803,
+        "patterns": 617,
+        "trips": 10395,
+        "bytes": 779200,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 592,
         "trips": 9833,
-        "bytes": 762237,
+        "bytes": 762278,
         "overtaking": 0
       }
     }
@@ -494,10 +502,10 @@
     "maxOutsideKm": 82.2
   },
   "delays": {
-    "routes": 89,
-    "routesTotal": 215,
-    "keys": 2081,
-    "updated": "20261123",
+    "routes": 91,
+    "routesTotal": 229,
+    "keys": 2112,
+    "updated": "20261130",
     "source": "gtfsrt"
   }
 }

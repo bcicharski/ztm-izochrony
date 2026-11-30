@@ -1,27 +1,27 @@
 {
   "city": "bialystok",
-  "generated": "2026-11-23T13:28:16.742Z",
-  "feedEndDate": "20270206",
+  "generated": "2026-11-30T15:04:51.136Z",
+  "feedEndDate": "20270227",
   "dates": {
-    "workday": "20261124",
-    "saturday": "20261128",
-    "sunday": "20261129"
+    "workday": "20261201",
+    "saturday": "20261205",
+    "sunday": "20261206"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261124",
+      "date": "20261201",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261128",
+      "date": "20261205",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261129",
+      "date": "20261206",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -95,7 +95,7 @@
       "workday": {
         "patterns": 270,
         "trips": 3834,
-        "bytes": 224149,
+        "bytes": 224251,
         "overtaking": 0
       },
       "saturday": {
@@ -106,8 +106,8 @@
       },
       "sunday": {
         "patterns": 253,
-        "trips": 2228,
-        "bytes": 188702,
+        "trips": 2232,
+        "bytes": 188914,
         "overtaking": 0
       }
     }
@@ -119,9 +119,9 @@
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 49,
+    "routesTotal": 55,
     "keys": 0,
-    "updated": "20261123",
+    "updated": "20261130",
     "source": null
   }
 }
