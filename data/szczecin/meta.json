@@ -1,27 +1,27 @@
 {
   "city": "szczecin",
-  "generated": "2026-11-30T15:08:25.977Z",
-  "feedEndDate": "20270307",
+  "generated": "2026-12-07T15:05:37.794Z",
+  "feedEndDate": "20270331",
   "dates": {
-    "workday": "20261201",
-    "saturday": "20261205",
-    "sunday": "20261206"
+    "workday": "20261208",
+    "saturday": "20261212",
+    "sunday": "20261213"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261201",
+      "date": "20261208",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261205",
+      "date": "20261212",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261206",
+      "date": "20261213",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -127,26 +127,26 @@
     "C": "C"
   },
   "counts": {
-    "stops": 1542,
+    "stops": 1546,
     "routes": 94,
-    "transfers": 6593,
+    "transfers": 6644,
     "days": {
       "workday": {
         "patterns": 568,
         "trips": 7625,
-        "bytes": 419872,
+        "bytes": 420917,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 383,
-        "trips": 5191,
-        "bytes": 304115,
+        "patterns": 399,
+        "trips": 5225,
+        "bytes": 311151,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 337,
-        "trips": 4489,
-        "bytes": 276658,
+        "patterns": 352,
+        "trips": 4521,
+        "bytes": 283057,
         "overtaking": 0
       }
     }
@@ -157,10 +157,10 @@
     "maxOutsideKm": 0.7
   },
   "delays": {
-    "routes": 19,
+    "routes": 43,
     "routesTotal": 94,
-    "keys": 46,
-    "updated": "20261130",
+    "keys": 181,
+    "updated": "20261207",
     "source": "gtfsrt"
   }
 }

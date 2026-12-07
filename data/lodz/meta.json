@@ -1,27 +1,27 @@
 {
   "city": "lodz",
-  "generated": "2026-11-30T15:08:48.801Z",
-  "feedEndDate": "20261231",
+  "generated": "2026-12-07T15:06:04.209Z",
+  "feedEndDate": "20271231",
   "dates": {
-    "workday": "20261201",
-    "saturday": "20261205",
-    "sunday": "20261206"
+    "workday": "20261208",
+    "saturday": "20261212",
+    "sunday": "20261213"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261201",
+      "date": "20261208",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261205",
+      "date": "20261212",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261206",
+      "date": "20261213",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -167,40 +167,40 @@
     "Z6": "Z6"
   },
   "counts": {
-    "stops": 2390,
+    "stops": 2389,
     "routes": 134,
-    "transfers": 10355,
+    "transfers": 10320,
     "days": {
       "workday": {
-        "patterns": 751,
-        "trips": 10228,
-        "bytes": 597978,
+        "patterns": 754,
+        "trips": 10235,
+        "bytes": 599143,
         "overtaking": 0
       },
       "saturday": {
         "patterns": 634,
         "trips": 7329,
-        "bytes": 499441,
+        "bytes": 500162,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 644,
         "trips": 6600,
-        "bytes": 488685,
+        "bytes": 488915,
         "overtaking": 1
       }
     }
   },
   "grid": {
-    "outsideStops": 0,
-    "outsideShare": 0,
-    "maxOutsideKm": 0
+    "outsideStops": 3,
+    "outsideShare": 0.0013,
+    "maxOutsideKm": 5897.5
   },
   "delays": {
     "routes": 0,
     "routesTotal": 134,
     "keys": 0,
-    "updated": "20261130",
+    "updated": "20261207",
     "source": null
   }
 }

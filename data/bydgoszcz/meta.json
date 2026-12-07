@@ -1,27 +1,27 @@
 {
   "city": "bydgoszcz",
-  "generated": "2026-11-30T15:08:29.211Z",
-  "feedEndDate": "20270525",
+  "generated": "2026-12-07T15:05:48.867Z",
+  "feedEndDate": "20270531",
   "dates": {
-    "workday": "20261201",
-    "saturday": "20261205",
-    "sunday": "20261206"
+    "workday": "20261208",
+    "saturday": "20261212",
+    "sunday": "20261213"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261201",
+      "date": "20261208",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261205",
+      "date": "20261212",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261206",
+      "date": "20261213",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -95,40 +95,40 @@
     "ZaT6": "ZaT6"
   },
   "counts": {
-    "stops": 1182,
+    "stops": 1187,
     "routes": 62,
-    "transfers": 3563,
+    "transfers": 3557,
     "days": {
       "workday": {
         "patterns": 314,
         "trips": 4618,
-        "bytes": 261036,
+        "bytes": 261131,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 254,
+        "patterns": 253,
         "trips": 3178,
-        "bytes": 203775,
+        "bytes": 203730,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 247,
         "trips": 3016,
-        "bytes": 197435,
+        "bytes": 197559,
         "overtaking": 0
       }
     }
   },
   "grid": {
-    "outsideStops": 33,
-    "outsideShare": 0.0279,
+    "outsideStops": 39,
+    "outsideShare": 0.0329,
     "maxOutsideKm": 7.1
   },
   "delays": {
     "routes": 0,
     "routesTotal": 62,
     "keys": 0,
-    "updated": "20261130",
+    "updated": "20261207",
     "source": null
   }
 }

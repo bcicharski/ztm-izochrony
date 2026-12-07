@@ -1,27 +1,27 @@
 {
   "city": "wroclaw",
-  "generated": "2026-11-30T15:08:02.140Z",
-  "feedEndDate": "20261213",
+  "generated": "2026-12-07T15:04:58.684Z",
+  "feedEndDate": "20261220",
   "dates": {
-    "workday": "20261201",
-    "saturday": "20261205",
-    "sunday": "20261206"
+    "workday": "20261208",
+    "saturday": "20261212",
+    "sunday": "20261213"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261201",
+      "date": "20261208",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261205",
+      "date": "20261212",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261206",
+      "date": "20261213",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -167,29 +167,30 @@
     "A": "A",
     "D": "D",
     "K": "K",
-    "N": "N"
+    "N": "N",
+    "S7": "S7"
   },
   "counts": {
-    "stops": 2491,
-    "routes": 137,
-    "transfers": 11968,
+    "stops": 2500,
+    "routes": 138,
+    "transfers": 12111,
     "days": {
       "workday": {
-        "patterns": 1058,
-        "trips": 12867,
-        "bytes": 1003358,
+        "patterns": 1062,
+        "trips": 12863,
+        "bytes": 1007536,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 786,
-        "trips": 8584,
-        "bytes": 672589,
+        "patterns": 788,
+        "trips": 8620,
+        "bytes": 675623,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 768,
-        "trips": 8273,
-        "bytes": 657517,
+        "patterns": 770,
+        "trips": 8309,
+        "bytes": 660589,
         "overtaking": 0
       }
     }
@@ -201,9 +202,9 @@
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 137,
+    "routesTotal": 138,
     "keys": 0,
-    "updated": "20261130",
+    "updated": "20261207",
     "source": null
   }
 }
