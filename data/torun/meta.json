@@ -1,27 +1,27 @@
 {
   "city": "torun",
-  "generated": "2026-12-07T15:02:11.972Z",
+  "generated": "2026-12-14T20:31:00.959Z",
   "feedEndDate": "20270131",
   "dates": {
-    "workday": "20261208",
-    "saturday": "20261212",
-    "sunday": "20261213"
+    "workday": "20261215",
+    "saturday": "20261219",
+    "sunday": "20261220"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261208",
+      "date": "20261215",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261212",
+      "date": "20261219",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261213",
+      "date": "20261220",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -104,19 +104,19 @@
       "workday": {
         "patterns": 282,
         "trips": 2850,
-        "bytes": 205995,
+        "bytes": 207149,
         "overtaking": 0
       },
       "saturday": {
         "patterns": 186,
         "trips": 1699,
-        "bytes": 147058,
+        "bytes": 147827,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 175,
         "trips": 1688,
-        "bytes": 145196,
+        "bytes": 145965,
         "overtaking": 0
       }
     }
@@ -130,7 +130,7 @@
     "routes": 0,
     "routesTotal": 64,
     "keys": 0,
-    "updated": "20261207",
+    "updated": "20261214",
     "source": null
   }
 }

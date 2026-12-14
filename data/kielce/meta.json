@@ -1,27 +1,27 @@
 {
   "city": "kielce",
-  "generated": "2026-12-07T15:02:14.222Z",
+  "generated": "2026-12-14T20:31:03.194Z",
   "feedEndDate": "20261231",
   "dates": {
-    "workday": "20261208",
-    "saturday": "20261212",
-    "sunday": "20261213"
+    "workday": "20261215",
+    "saturday": "20261219",
+    "sunday": "20261220"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261208",
+      "date": "20261215",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261212",
+      "date": "20261219",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261213",
+      "date": "20261220",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -81,31 +81,36 @@
     "0W": "0W",
     "0Z": "0Z",
     "F": "F",
+    "H1": "H1",
+    "H2": "H2",
     "N1": "N1",
     "N2": "N2",
+    "S1": "S1",
+    "S2": "S2",
+    "S3": "S3",
     "Z": "Z"
   },
   "counts": {
-    "stops": 1354,
-    "routes": 53,
-    "transfers": 3158,
+    "stops": 1356,
+    "routes": 56,
+    "transfers": 3180,
     "days": {
       "workday": {
         "patterns": 353,
-        "trips": 2676,
-        "bytes": 308627,
+        "trips": 2677,
+        "bytes": 309497,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 268,
+        "patterns": 267,
         "trips": 1490,
-        "bytes": 204375,
+        "bytes": 204742,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 249,
-        "trips": 1238,
-        "bytes": 192502,
+        "patterns": 254,
+        "trips": 1244,
+        "bytes": 194088,
         "overtaking": 0
       }
     }
@@ -117,9 +122,9 @@
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 53,
+    "routesTotal": 56,
     "keys": 0,
-    "updated": "20261207",
+    "updated": "20261214",
     "source": null
   }
 }

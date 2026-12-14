@@ -1,27 +1,27 @@
 {
   "city": "lodz",
-  "generated": "2026-12-07T15:06:04.209Z",
+  "generated": "2026-12-14T20:34:29.630Z",
   "feedEndDate": "20271231",
   "dates": {
-    "workday": "20261208",
-    "saturday": "20261212",
-    "sunday": "20261213"
+    "workday": "20261215",
+    "saturday": "20261219",
+    "sunday": "20261220"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261208",
+      "date": "20261215",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261212",
+      "date": "20261219",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261213",
+      "date": "20261220",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -134,6 +134,7 @@
     "G1": "G1",
     "G2": "G2",
     "H": "H",
+    "M": "M",
     "N1A": "N1A",
     "N1B": "N1B",
     "N2": "N2",
@@ -168,39 +169,39 @@
   },
   "counts": {
     "stops": 2389,
-    "routes": 134,
-    "transfers": 10320,
+    "routes": 135,
+    "transfers": 10322,
     "days": {
       "workday": {
-        "patterns": 754,
-        "trips": 10235,
-        "bytes": 599143,
+        "patterns": 752,
+        "trips": 10230,
+        "bytes": 599016,
         "overtaking": 0
       },
       "saturday": {
         "patterns": 634,
         "trips": 7329,
-        "bytes": 500162,
+        "bytes": 500215,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 644,
-        "trips": 6600,
-        "bytes": 488915,
+        "patterns": 649,
+        "trips": 6612,
+        "bytes": 490129,
         "overtaking": 1
       }
     }
   },
   "grid": {
-    "outsideStops": 3,
-    "outsideShare": 0.0013,
-    "maxOutsideKm": 5897.5
+    "outsideStops": 0,
+    "outsideShare": 0,
+    "maxOutsideKm": 0
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 134,
+    "routesTotal": 135,
     "keys": 0,
-    "updated": "20261207",
+    "updated": "20261214",
     "source": null
   }
 }

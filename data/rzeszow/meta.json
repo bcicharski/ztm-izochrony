@@ -1,27 +1,27 @@
 {
   "city": "rzeszow",
-  "generated": "2026-12-07T15:01:59.267Z",
+  "generated": "2026-12-14T20:30:48.933Z",
   "feedEndDate": "20261231",
   "dates": {
-    "workday": "20261208",
-    "saturday": "20261212",
-    "sunday": "20261213"
+    "workday": "20261215",
+    "saturday": "20261219",
+    "sunday": "20261220"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261208",
+      "date": "20261215",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261212",
+      "date": "20261219",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261213",
+      "date": "20261220",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -135,7 +135,7 @@
     "routes": 0,
     "routesTotal": 58,
     "keys": 0,
-    "updated": "20261207",
+    "updated": "20261214",
     "source": null
   }
 }

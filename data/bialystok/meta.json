@@ -1,27 +1,27 @@
 {
   "city": "bialystok",
-  "generated": "2026-12-07T15:01:55.173Z",
-  "feedEndDate": "20270227",
+  "generated": "2026-12-14T20:30:45.659Z",
+  "feedEndDate": "20270307",
   "dates": {
-    "workday": "20261208",
-    "saturday": "20261212",
-    "sunday": "20261213"
+    "workday": "20261215",
+    "saturday": "20261219",
+    "sunday": "20261220"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261208",
+      "date": "20261215",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261212",
+      "date": "20261219",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261213",
+      "date": "20261220",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -84,8 +84,15 @@
     "N2": "N2",
     "N3": "N3",
     "N4": "N4",
+    "J1": "J1",
     "N5": "N5",
-    "N6": "N6"
+    "J2": "J2",
+    "N6": "N6",
+    "J3": "J3",
+    "J4": "J4",
+    "J5": "J5",
+    "J6": "J6",
+    "J": "J"
   },
   "counts": {
     "stops": 1083,
@@ -95,19 +102,19 @@
       "workday": {
         "patterns": 270,
         "trips": 3834,
-        "bytes": 224251,
+        "bytes": 224255,
         "overtaking": 0
       },
       "saturday": {
         "patterns": 264,
         "trips": 2827,
-        "bytes": 199843,
+        "bytes": 199847,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 253,
         "trips": 2232,
-        "bytes": 188914,
+        "bytes": 188918,
         "overtaking": 0
       }
     }
@@ -121,7 +128,7 @@
     "routes": 0,
     "routesTotal": 55,
     "keys": 0,
-    "updated": "20261207",
+    "updated": "20261214",
     "source": null
   }
 }

@@ -1,27 +1,27 @@
 {
   "city": "poznan",
-  "generated": "2026-12-07T15:05:34.334Z",
-  "feedEndDate": "20261220",
+  "generated": "2026-12-14T20:34:07.164Z",
+  "feedEndDate": "20261223",
   "dates": {
-    "workday": "20261208",
-    "saturday": "20261212",
-    "sunday": "20261213"
+    "workday": "20261215",
+    "saturday": "20261219",
+    "sunday": "20261220"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261208",
+      "date": "20261215",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261212",
+      "date": "20261219",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261213",
+      "date": "20261220",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -254,26 +254,26 @@
     "T7": "T7"
   },
   "counts": {
-    "stops": 3351,
+    "stops": 3350,
     "routes": 220,
-    "transfers": 9316,
+    "transfers": 9335,
     "days": {
       "workday": {
         "patterns": 1090,
         "trips": 12103,
-        "bytes": 806832,
+        "bytes": 807475,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 600,
-        "trips": 8003,
-        "bytes": 588853,
+        "patterns": 603,
+        "trips": 8013,
+        "bytes": 589501,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 601,
         "trips": 6942,
-        "bytes": 560263,
+        "bytes": 560210,
         "overtaking": 0
       }
     }
@@ -286,8 +286,8 @@
   "delays": {
     "routes": 157,
     "routesTotal": 220,
-    "keys": 4056,
-    "updated": "20261207",
+    "keys": 4063,
+    "updated": "20261214",
     "source": "gtfsrt"
   }
 }

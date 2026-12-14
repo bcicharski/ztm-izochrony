@@ -1,27 +1,27 @@
 {
   "city": "bydgoszcz",
-  "generated": "2026-12-07T15:05:48.867Z",
-  "feedEndDate": "20270531",
+  "generated": "2026-12-14T20:34:15.468Z",
+  "feedEndDate": "20270612",
   "dates": {
-    "workday": "20261208",
-    "saturday": "20261212",
-    "sunday": "20261213"
+    "workday": "20261215",
+    "saturday": "20261219",
+    "sunday": "20261220"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261208",
+      "date": "20261215",
       "weekday": 2,
       "regime": "school",
       "holiday": null
     },
     "saturday": {
-      "date": "20261212",
+      "date": "20261219",
       "weekday": 6,
       "regime": "school",
       "holiday": null
     },
     "sunday": {
-      "date": "20261213",
+      "date": "20261220",
       "weekday": 0,
       "regime": "school",
       "holiday": null
@@ -97,24 +97,24 @@
   "counts": {
     "stops": 1187,
     "routes": 62,
-    "transfers": 3557,
+    "transfers": 3566,
     "days": {
       "workday": {
         "patterns": 314,
         "trips": 4618,
-        "bytes": 261131,
+        "bytes": 261166,
         "overtaking": 0
       },
       "saturday": {
         "patterns": 253,
         "trips": 3178,
-        "bytes": 203730,
+        "bytes": 203760,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 247,
         "trips": 3016,
-        "bytes": 197559,
+        "bytes": 197595,
         "overtaking": 0
       }
     }
@@ -128,7 +128,7 @@
     "routes": 0,
     "routesTotal": 62,
     "keys": 0,
-    "updated": "20261207",
+    "updated": "20261214",
     "source": null
   }
 }
