@@ -6,6 +6,11 @@
       "result": "gate",
       "note": "kontroler spójności nie przeszedł — dane cofnięte"
     },
+    "gorzow": {
+      "lastAttempt": "2026-12-14",
+      "result": "gate",
+      "note": "kontroler spójności nie przeszedł — dane cofnięte"
+    },
     "kielce": {
       "lastAttempt": "2026-12-07",
       "result": "error",
@@ -30,6 +35,16 @@
       "lastAttempt": "2026-12-07",
       "result": "error",
       "note": "błąd pobrania z Overpassa"
+    },
+    "trojmiasto": {
+      "lastAttempt": "2026-12-14",
+      "result": "gate",
+      "note": "kontroler spójności nie przeszedł — dane cofnięte"
+    },
+    "zielonagora": {
+      "lastAttempt": "2026-12-14",
+      "result": "gate",
+      "note": "kontroler spójności nie przeszedł — dane cofnięte"
     }
   }
 }
