@@ -497,8 +497,8 @@
   "delays": {
     "routes": 91,
     "routesTotal": 228,
-    "keys": 2133,
-    "updated": "20261207",
+    "keys": 2168,
+    "updated": "20261221",
     "source": "gtfsrt"
   }
 }

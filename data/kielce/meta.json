@@ -1,29 +1,29 @@
 {
   "city": "kielce",
-  "generated": "2026-12-14T20:31:03.194Z",
+  "generated": "2026-12-21T11:53:13.533Z",
   "feedEndDate": "20261231",
   "dates": {
-    "workday": "20261215",
-    "saturday": "20261219",
-    "sunday": "20261220"
+    "workday": "20261222",
+    "saturday": "20261226",
+    "sunday": "20261227"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261215",
+      "date": "20261222",
       "weekday": 2,
-      "regime": "school",
+      "regime": "holiday-season",
       "holiday": null
     },
     "saturday": {
-      "date": "20261219",
+      "date": "20261226",
       "weekday": 6,
-      "regime": "school",
-      "holiday": null
+      "regime": "holiday-season",
+      "holiday": "Drugi dzień Bożego Narodzenia"
     },
     "sunday": {
-      "date": "20261220",
+      "date": "20261227",
       "weekday": 0,
-      "regime": "school",
+      "regime": "holiday-season",
       "holiday": null
     }
   },
@@ -81,8 +81,6 @@
     "0W": "0W",
     "0Z": "0Z",
     "F": "F",
-    "H1": "H1",
-    "H2": "H2",
     "N1": "N1",
     "N2": "N2",
     "S1": "S1",
@@ -91,26 +89,26 @@
     "Z": "Z"
   },
   "counts": {
-    "stops": 1356,
-    "routes": 56,
-    "transfers": 3180,
+    "stops": 1355,
+    "routes": 53,
+    "transfers": 3166,
     "days": {
       "workday": {
         "patterns": 353,
-        "trips": 2677,
-        "bytes": 309497,
+        "trips": 2670,
+        "bytes": 309077,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 267,
-        "trips": 1490,
-        "bytes": 204742,
+        "patterns": 250,
+        "trips": 1270,
+        "bytes": 193457,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 254,
-        "trips": 1244,
-        "bytes": 194088,
+        "patterns": 250,
+        "trips": 1270,
+        "bytes": 193455,
         "overtaking": 0
       }
     }
@@ -122,9 +120,9 @@
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 56,
+    "routesTotal": 53,
     "keys": 0,
-    "updated": "20261214",
+    "updated": "20261221",
     "source": null
   }
 }

@@ -1,29 +1,30 @@
 {
   "city": "lodz",
-  "generated": "2026-12-14T20:34:29.630Z",
+  "generated": "2026-12-21T11:56:28.869Z",
   "feedEndDate": "20271231",
   "dates": {
-    "workday": "20261215",
-    "saturday": "20261219",
-    "sunday": "20261220"
+    "workday": "20261222",
+    "saturday": "20270102",
+    "sunday": "20261227"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261215",
+      "date": "20261222",
       "weekday": 2,
-      "regime": "school",
+      "regime": "holiday-season",
       "holiday": null
     },
     "saturday": {
-      "date": "20261219",
+      "date": "20270102",
       "weekday": 6,
-      "regime": "school",
-      "holiday": null
+      "regime": "holiday-season",
+      "holiday": null,
+      "avoidedHoliday": "Drugi dzień Bożego Narodzenia"
     },
     "sunday": {
-      "date": "20261220",
+      "date": "20261227",
       "weekday": 0,
-      "regime": "school",
+      "regime": "holiday-season",
       "holiday": null
     }
   },
@@ -134,7 +135,6 @@
     "G1": "G1",
     "G2": "G2",
     "H": "H",
-    "M": "M",
     "N1A": "N1A",
     "N1B": "N1B",
     "N2": "N2",
@@ -168,40 +168,40 @@
     "Z6": "Z6"
   },
   "counts": {
-    "stops": 2389,
-    "routes": 135,
-    "transfers": 10322,
+    "stops": 2410,
+    "routes": 134,
+    "transfers": 10397,
     "days": {
       "workday": {
         "patterns": 752,
-        "trips": 10230,
-        "bytes": 599016,
+        "trips": 10237,
+        "bytes": 601957,
         "overtaking": 0
       },
       "saturday": {
         "patterns": 634,
-        "trips": 7329,
-        "bytes": 500215,
-        "overtaking": 0
+        "trips": 7330,
+        "bytes": 501853,
+        "overtaking": 1
       },
       "sunday": {
-        "patterns": 649,
-        "trips": 6612,
-        "bytes": 490129,
-        "overtaking": 1
+        "patterns": 643,
+        "trips": 6601,
+        "bytes": 490487,
+        "overtaking": 0
       }
     }
   },
   "grid": {
-    "outsideStops": 0,
-    "outsideShare": 0,
-    "maxOutsideKm": 0
+    "outsideStops": 2,
+    "outsideShare": 0.0008,
+    "maxOutsideKm": 5897.5
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 135,
+    "routesTotal": 134,
     "keys": 0,
-    "updated": "20261214",
+    "updated": "20261221",
     "source": null
   }
 }

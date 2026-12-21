@@ -1,29 +1,30 @@
 {
   "city": "rzeszow",
-  "generated": "2026-12-14T20:30:48.933Z",
-  "feedEndDate": "20261231",
+  "generated": "2026-12-21T11:53:00.849Z",
+  "feedEndDate": "20271231",
   "dates": {
-    "workday": "20261215",
-    "saturday": "20261219",
-    "sunday": "20261220"
+    "workday": "20261222",
+    "saturday": "20270102",
+    "sunday": "20261227"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261215",
+      "date": "20261222",
       "weekday": 2,
-      "regime": "school",
+      "regime": "holiday-season",
       "holiday": null
     },
     "saturday": {
-      "date": "20261219",
+      "date": "20270102",
       "weekday": 6,
-      "regime": "school",
-      "holiday": null
+      "regime": "holiday-season",
+      "holiday": null,
+      "avoidedHoliday": "Drugi dzień Bożego Narodzenia"
     },
     "sunday": {
-      "date": "20261220",
+      "date": "20261227",
       "weekday": 0,
-      "regime": "school",
+      "regime": "holiday-season",
       "holiday": null
     }
   },
@@ -40,6 +41,7 @@
     "1_22": "22",
     "1_N2": "N2",
     "1_3": "3",
+    "1_9": "9",
     "1_23": "23",
     "1_51": "51",
     "1_0B": "0B",
@@ -50,25 +52,25 @@
     "1_13": "13",
     "1_16": "16",
     "1_31": "31",
-    "1_0A": "0A",
     "1_28": "28",
     "1_8": "8",
     "1_33": "33",
     "1_37": "37",
     "1_49": "49",
     "1_26": "26",
+    "1_0A": "0A",
     "1_27": "27",
     "1_47": "47",
-    "1_9": "9",
     "1_39": "39",
     "1_1": "1",
     "1_2": "2",
     "1_58": "58",
     "1_40": "40",
-    "1_15": "15",
     "1_30": "30",
     "1_24": "24",
+    "1_57": "57",
     "1_6": "6",
+    "1_15": "15",
     "1_35": "35",
     "1_12": "12",
     "1_4": "4",
@@ -76,7 +78,6 @@
     "1_52": "52",
     "1_42": "42",
     "1_5": "5",
-    "1_57": "57",
     "1_N1": "N1",
     "1_36": "36",
     "1_45": "45",
@@ -88,40 +89,29 @@
     "1_29": "29",
     "1_54": "54",
     "1_61": "61",
-    "1_N3": "N3",
-    "1_PTech": "PTech",
-    "1_S": "S",
-    "1_A": "A",
-    "1_B": "B",
-    "1_H": "H",
-    "1_C": "C",
-    "1_M": "M",
-    "1_D": "D",
-    "1_K": "K",
-    "1_G": "G",
-    "1_F": "F"
+    "1_N3": "N3"
   },
   "counts": {
     "stops": 954,
     "routes": 58,
-    "transfers": 2381,
+    "transfers": 2380,
     "days": {
       "workday": {
         "patterns": 242,
         "trips": 2695,
-        "bytes": 253547,
+        "bytes": 253533,
         "overtaking": 0
       },
       "saturday": {
         "patterns": 152,
         "trips": 1407,
-        "bytes": 156858,
+        "bytes": 156844,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 151,
-        "trips": 1175,
-        "bytes": 139603,
+        "patterns": 147,
+        "trips": 1161,
+        "bytes": 138518,
         "overtaking": 0
       }
     }
@@ -135,7 +125,7 @@
     "routes": 0,
     "routesTotal": 58,
     "keys": 0,
-    "updated": "20261214",
+    "updated": "20261221",
     "source": null
   }
 }
