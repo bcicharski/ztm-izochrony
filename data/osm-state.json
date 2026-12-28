@@ -11,6 +11,11 @@
       "result": "gate",
       "note": "kontroler spójności nie przeszedł — dane cofnięte"
     },
+    "gzm": {
+      "lastAttempt": "2026-12-28",
+      "result": "gate",
+      "note": "kontroler spójności nie przeszedł — dane cofnięte"
+    },
     "kielce": {
       "lastAttempt": "2026-12-07",
       "result": "error",
@@ -31,10 +36,20 @@
       "result": "gate",
       "note": "kontroler spójności nie przeszedł — dane cofnięte"
     },
+    "poznan": {
+      "lastAttempt": "2026-12-28",
+      "result": "gate",
+      "note": "kontroler spójności nie przeszedł — dane cofnięte"
+    },
     "rzeszow": {
       "lastAttempt": "2026-11-30",
       "result": "gate",
       "note": "kontroler spójności nie przeszedł — dane cofnięte"
+    },
+    "szczecin": {
+      "lastAttempt": "2026-12-28",
+      "result": "error",
+      "note": "błąd pobrania z Overpassa"
     },
     "torun": {
       "lastAttempt": "2026-12-07",
