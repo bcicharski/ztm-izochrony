@@ -1,15 +1,15 @@
 {
   "city": "bialystok",
-  "generated": "2026-12-21T11:52:59.174Z",
-  "feedEndDate": "20270317",
+  "generated": "2026-12-28T13:09:14.311Z",
+  "feedEndDate": "20270321",
   "dates": {
-    "workday": "20261222",
+    "workday": "20261229",
     "saturday": "20270102",
-    "sunday": "20261227"
+    "sunday": "20270103"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261222",
+      "date": "20261229",
       "weekday": 2,
       "regime": "holiday-season",
       "holiday": null
@@ -18,11 +18,10 @@
       "date": "20270102",
       "weekday": 6,
       "regime": "holiday-season",
-      "holiday": null,
-      "avoidedHoliday": "Drugi dzień Bożego Narodzenia"
+      "holiday": null
     },
     "sunday": {
-      "date": "20261227",
+      "date": "20270103",
       "weekday": 0,
       "regime": "holiday-season",
       "holiday": null
@@ -122,7 +121,7 @@
     "routes": 0,
     "routesTotal": 55,
     "keys": 0,
-    "updated": "20261221",
+    "updated": "20261228",
     "source": null
   }
 }

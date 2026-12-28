@@ -1,15 +1,15 @@
 {
   "city": "warszawa",
-  "generated": "2026-12-21T11:55:36.159Z",
-  "feedEndDate": "20270120",
+  "generated": "2026-12-28T13:11:48.778Z",
+  "feedEndDate": "20270127",
   "dates": {
-    "workday": "20261222",
+    "workday": "20261229",
     "saturday": "20270102",
-    "sunday": "20261227"
+    "sunday": "20270103"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261222",
+      "date": "20261229",
       "weekday": 2,
       "regime": "holiday-season",
       "holiday": null
@@ -18,11 +18,10 @@
       "date": "20270102",
       "weekday": 6,
       "regime": "holiday-season",
-      "holiday": null,
-      "avoidedHoliday": "Drugi dzień Bożego Narodzenia"
+      "holiday": null
     },
     "sunday": {
-      "date": "20261227",
+      "date": "20270103",
       "weekday": 0,
       "regime": "holiday-season",
       "holiday": null
@@ -263,6 +262,7 @@
     "AR_BUS": "ZKA AR",
     "IC_EIC": "EIC",
     "IC_EIP": "EIP",
+    "IC_EN": "EN",
     "IC_IC": "IC",
     "IC_IC_BUS": "ZKA IC",
     "IC_MP": "MP",
@@ -325,9 +325,7 @@
     "KM_R31": "R31",
     "KM_R6": "R6",
     "KM_R60": "R60",
-    "KM_R60_BUS": "Z60",
     "KM_R61": "R61",
-    "KM_R61_BUS": "Z61",
     "KM_R62": "R62",
     "KM_R7": "R7",
     "KM_R7_BUS": "Z7",
@@ -343,11 +341,8 @@
     "KM_RE21": "RE21",
     "KM_RE3": "RE3",
     "KM_RE31": "RE31",
-    "KM_RE3_BUS": "ZE3",
     "KM_RE6": "RE6",
     "KM_RE61": "RE61",
-    "KM_RE61_BUS": "ZE61",
-    "KM_RE6_BUS": "ZE6",
     "KM_RE7": "RE7",
     "KM_RE80": "RE80",
     "KM_RE90": "RE90",
@@ -373,6 +368,7 @@
     "KS_S6": "S6",
     "KS_S61_BUS": "ZKA S61",
     "KS_S62": "S62",
+    "KS_S6_BUS": "ZKA S6",
     "KS_S7": "S7",
     "KS_S71": "S71",
     "KS_S71_BUS": "ZKA S71",
@@ -388,12 +384,10 @@
     "KS_S82": "S82",
     "KS_S9": "S9",
     "KW": "KW",
-    "KW_BUS": "ZKA KW",
     "KW_P": "KW P",
     "KW_PKM1": "PKM1",
     "KW_PKM2": "PKM2",
     "KW_PKM3": "PKM3",
-    "KW_PKM3_BUS": "ZKA PKM3",
     "KW_PKM4": "PKM4",
     "KW_PKM5": "PKM5",
     "LEO": "LEO",
@@ -455,7 +449,6 @@
     "SKM_S4": "S4",
     "SKM_S40": "S40",
     "A": "WKD",
-    "C40": "C40",
     "E-1": "E-1",
     "E-2": "E-2",
     "L-1": "L-1",
@@ -504,7 +497,6 @@
     "L54": "L54",
     "L55": "L55",
     "L85": "L85",
-    "M": "M",
     "M1": "M1",
     "M2": "M2",
     "N01": "N01",
@@ -556,40 +548,40 @@
     "S40": "S40"
   },
   "counts": {
-    "stops": 7758,
-    "routes": 354,
-    "transfers": 33469,
+    "stops": 7703,
+    "routes": 340,
+    "transfers": 32781,
     "days": {
       "workday": {
-        "patterns": 2177,
-        "trips": 36873,
-        "bytes": 2425281,
+        "patterns": 2049,
+        "trips": 33490,
+        "bytes": 2306775,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 1500,
-        "trips": 18999,
-        "bytes": 1633571,
+        "patterns": 1639,
+        "trips": 23475,
+        "bytes": 1720440,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 1518,
-        "trips": 18928,
-        "bytes": 1638366,
+        "patterns": 1634,
+        "trips": 22738,
+        "bytes": 1706901,
         "overtaking": 0
       }
     }
   },
   "grid": {
     "outsideStops": 706,
-    "outsideShare": 0.091,
+    "outsideShare": 0.0917,
     "maxOutsideKm": 303.1
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 354,
+    "routesTotal": 340,
     "keys": 0,
-    "updated": "20261221",
+    "updated": "20261228",
     "source": null
   }
 }

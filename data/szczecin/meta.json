@@ -1,15 +1,15 @@
 {
   "city": "szczecin",
-  "generated": "2026-12-21T11:56:14.115Z",
+  "generated": "2026-12-28T13:12:28.704Z",
   "feedEndDate": "20270331",
   "dates": {
-    "workday": "20261222",
+    "workday": "20261229",
     "saturday": "20270102",
-    "sunday": "20261227"
+    "sunday": "20270103"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261222",
+      "date": "20261229",
       "weekday": 2,
       "regime": "holiday-season",
       "holiday": null
@@ -18,11 +18,10 @@
       "date": "20270102",
       "weekday": 6,
       "regime": "holiday-season",
-      "holiday": null,
-      "avoidedHoliday": "Drugi dzień Bożego Narodzenia"
+      "holiday": null
     },
     "sunday": {
-      "date": "20261227",
+      "date": "20270103",
       "weekday": 0,
       "regime": "holiday-season",
       "holiday": null
@@ -91,8 +90,10 @@
     "101": "101",
     "102": "102",
     "103": "103",
+    "104": "104",
     "106": "106",
     "107": "107",
+    "108": "108",
     "109": "109",
     "221": "221",
     "222": "222",
@@ -121,6 +122,8 @@
     "534": "534",
     "535": "535",
     "536": "536",
+    "537": "537",
+    "538": "538",
     "904": "904",
     "908": "908",
     "A": "A",
@@ -128,40 +131,40 @@
     "C": "C"
   },
   "counts": {
-    "stops": 1546,
+    "stops": 1536,
     "routes": 94,
-    "transfers": 6644,
+    "transfers": 6562,
     "days": {
       "workday": {
-        "patterns": 568,
-        "trips": 7625,
-        "bytes": 420917,
+        "patterns": 503,
+        "trips": 7144,
+        "bytes": 387902,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 379,
-        "trips": 4840,
-        "bytes": 300500,
+        "patterns": 405,
+        "trips": 5241,
+        "bytes": 311355,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 345,
-        "trips": 4445,
-        "bytes": 280688,
+        "patterns": 349,
+        "trips": 4457,
+        "bytes": 280109,
         "overtaking": 0
       }
     }
   },
   "grid": {
     "outsideStops": 3,
-    "outsideShare": 0.0019,
+    "outsideShare": 0.002,
     "maxOutsideKm": 0.7
   },
   "delays": {
-    "routes": 58,
+    "routes": 63,
     "routesTotal": 94,
-    "keys": 435,
-    "updated": "20261221",
+    "keys": 569,
+    "updated": "20261228",
     "source": "gtfsrt"
   }
 }

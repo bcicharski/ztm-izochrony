@@ -1,15 +1,15 @@
 {
   "city": "trojmiasto",
-  "generated": "2026-12-21T11:55:25.899Z",
-  "feedEndDate": "20270104",
+  "generated": "2026-12-28T13:11:37.208Z",
+  "feedEndDate": "20270111",
   "dates": {
-    "workday": "20261222",
+    "workday": "20261229",
     "saturday": "20270102",
-    "sunday": "20261227"
+    "sunday": "20270103"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261222",
+      "date": "20261229",
       "weekday": 2,
       "regime": "holiday-season",
       "holiday": null
@@ -18,11 +18,10 @@
       "date": "20270102",
       "weekday": 6,
       "regime": "holiday-season",
-      "holiday": null,
-      "avoidedHoliday": "Drugi dzień Bożego Narodzenia"
+      "holiday": null
     },
     "sunday": {
-      "date": "20261227",
+      "date": "20270103",
       "weekday": 0,
       "regime": "holiday-season",
       "holiday": null
@@ -212,8 +211,6 @@
     "10430": "N30",
     "10440": "N40",
     "10465": "N65",
-    "10473": "N73",
-    "10486": "N86",
     "10494": "N94",
     "10602": "J",
     "10603": "K",
@@ -2537,6 +2534,7 @@
     "AR_BUS": "ZKA AR",
     "IC_EIC": "EIC",
     "IC_EIP": "EIP",
+    "IC_EN": "EN",
     "IC_IC": "IC",
     "IC_IC_BUS": "ZKA IC",
     "IC_MP": "MP",
@@ -2599,9 +2597,7 @@
     "KM_R31": "R31",
     "KM_R6": "R6",
     "KM_R60": "R60",
-    "KM_R60_BUS": "Z60",
     "KM_R61": "R61",
-    "KM_R61_BUS": "Z61",
     "KM_R62": "R62",
     "KM_R7": "R7",
     "KM_R7_BUS": "Z7",
@@ -2617,11 +2613,8 @@
     "KM_RE21": "RE21",
     "KM_RE3": "RE3",
     "KM_RE31": "RE31",
-    "KM_RE3_BUS": "ZE3",
     "KM_RE6": "RE6",
     "KM_RE61": "RE61",
-    "KM_RE61_BUS": "ZE61",
-    "KM_RE6_BUS": "ZE6",
     "KM_RE7": "RE7",
     "KM_RE80": "RE80",
     "KM_RE90": "RE90",
@@ -2647,6 +2640,7 @@
     "KS_S6": "S6",
     "KS_S61_BUS": "ZKA S61",
     "KS_S62": "S62",
+    "KS_S6_BUS": "ZKA S6",
     "KS_S7": "S7",
     "KS_S71": "S71",
     "KS_S71_BUS": "ZKA S71",
@@ -2662,12 +2656,10 @@
     "KS_S82": "S82",
     "KS_S9": "S9",
     "KW": "KW",
-    "KW_BUS": "ZKA KW",
     "KW_P": "KW P",
     "KW_PKM1": "PKM1",
     "KW_PKM2": "PKM2",
     "KW_PKM3": "PKM3",
-    "KW_PKM3_BUS": "ZKA PKM3",
     "KW_PKM4": "PKM4",
     "KW_PKM5": "PKM5",
     "LEO": "LEO",
@@ -2730,40 +2722,40 @@
     "SKM_S40": "S40"
   },
   "counts": {
-    "stops": 3406,
-    "routes": 209,
-    "transfers": 14038,
+    "stops": 3384,
+    "routes": 208,
+    "transfers": 13922,
     "days": {
       "workday": {
-        "patterns": 1488,
-        "trips": 13373,
-        "bytes": 1076742,
+        "patterns": 1440,
+        "trips": 13026,
+        "bytes": 1059011,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 997,
-        "trips": 7382,
-        "bytes": 754829,
+        "patterns": 1049,
+        "trips": 8283,
+        "bytes": 784224,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 976,
-        "trips": 7270,
-        "bytes": 746405,
+        "patterns": 909,
+        "trips": 6940,
+        "bytes": 720569,
         "overtaking": 0
       }
     }
   },
   "grid": {
     "outsideStops": 106,
-    "outsideShare": 0.0311,
+    "outsideShare": 0.0313,
     "maxOutsideKm": 102.8
   },
   "delays": {
     "routes": 173,
-    "routesTotal": 199,
-    "keys": 5164,
-    "updated": "20261221",
+    "routesTotal": 197,
+    "keys": 5185,
+    "updated": "20261228",
     "source": "gdansk-departures"
   }
 }

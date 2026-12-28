@@ -1,15 +1,15 @@
 {
   "city": "rzeszow",
-  "generated": "2026-12-21T11:53:00.849Z",
+  "generated": "2026-12-28T13:09:15.527Z",
   "feedEndDate": "20271231",
   "dates": {
-    "workday": "20261222",
+    "workday": "20261229",
     "saturday": "20270102",
-    "sunday": "20261227"
+    "sunday": "20270103"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261222",
+      "date": "20261229",
       "weekday": 2,
       "regime": "holiday-season",
       "holiday": null
@@ -18,11 +18,10 @@
       "date": "20270102",
       "weekday": 6,
       "regime": "holiday-season",
-      "holiday": null,
-      "avoidedHoliday": "Drugi dzień Bożego Narodzenia"
+      "holiday": null
     },
     "sunday": {
-      "date": "20261227",
+      "date": "20270103",
       "weekday": 0,
       "regime": "holiday-season",
       "holiday": null
@@ -92,26 +91,26 @@
     "1_N3": "N3"
   },
   "counts": {
-    "stops": 954,
-    "routes": 58,
-    "transfers": 2380,
+    "stops": 943,
+    "routes": 55,
+    "transfers": 2346,
     "days": {
       "workday": {
-        "patterns": 242,
-        "trips": 2695,
-        "bytes": 253533,
+        "patterns": 238,
+        "trips": 2614,
+        "bytes": 232288,
         "overtaking": 0
       },
       "saturday": {
         "patterns": 152,
         "trips": 1407,
-        "bytes": 156844,
+        "bytes": 155831,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 147,
-        "trips": 1161,
-        "bytes": 138518,
+        "patterns": 151,
+        "trips": 1175,
+        "bytes": 138577,
         "overtaking": 0
       }
     }
@@ -123,9 +122,9 @@
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 58,
+    "routesTotal": 55,
     "keys": 0,
-    "updated": "20261221",
+    "updated": "20261228",
     "source": null
   }
 }

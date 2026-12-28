@@ -1,15 +1,15 @@
 {
   "city": "lodz",
-  "generated": "2026-12-21T11:56:28.869Z",
+  "generated": "2026-12-28T13:13:02.761Z",
   "feedEndDate": "20271231",
   "dates": {
-    "workday": "20261222",
+    "workday": "20261229",
     "saturday": "20270102",
-    "sunday": "20261227"
+    "sunday": "20270103"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261222",
+      "date": "20261229",
       "weekday": 2,
       "regime": "holiday-season",
       "holiday": null
@@ -18,11 +18,10 @@
       "date": "20270102",
       "weekday": 6,
       "regime": "holiday-season",
-      "holiday": null,
-      "avoidedHoliday": "Drugi dzień Bożego Narodzenia"
+      "holiday": null
     },
     "sunday": {
-      "date": "20261227",
+      "date": "20270103",
       "weekday": 0,
       "regime": "holiday-season",
       "holiday": null
@@ -168,40 +167,40 @@
     "Z6": "Z6"
   },
   "counts": {
-    "stops": 2410,
-    "routes": 134,
-    "transfers": 10397,
+    "stops": 2394,
+    "routes": 123,
+    "transfers": 10271,
     "days": {
       "workday": {
-        "patterns": 752,
-        "trips": 10237,
-        "bytes": 601957,
+        "patterns": 676,
+        "trips": 8307,
+        "bytes": 530462,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 634,
-        "trips": 7330,
-        "bytes": 501853,
-        "overtaking": 1
+        "patterns": 676,
+        "trips": 8307,
+        "bytes": 530463,
+        "overtaking": 0
       },
       "sunday": {
-        "patterns": 643,
-        "trips": 6601,
-        "bytes": 490487,
+        "patterns": 624,
+        "trips": 6441,
+        "bytes": 480307,
         "overtaking": 0
       }
     }
   },
   "grid": {
-    "outsideStops": 2,
-    "outsideShare": 0.0008,
-    "maxOutsideKm": 5897.5
+    "outsideStops": 0,
+    "outsideShare": 0,
+    "maxOutsideKm": 0
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 134,
+    "routesTotal": 123,
     "keys": 0,
-    "updated": "20261221",
+    "updated": "20261228",
     "source": null
   }
 }

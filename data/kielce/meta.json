@@ -1,27 +1,27 @@
 {
   "city": "kielce",
-  "generated": "2026-12-21T11:53:13.533Z",
-  "feedEndDate": "20261231",
+  "generated": "2026-12-28T13:09:27.952Z",
+  "feedEndDate": "20271231",
   "dates": {
-    "workday": "20261222",
-    "saturday": "20261226",
-    "sunday": "20261227"
+    "workday": "20261229",
+    "saturday": "20270102",
+    "sunday": "20270103"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261222",
+      "date": "20261229",
       "weekday": 2,
       "regime": "holiday-season",
       "holiday": null
     },
     "saturday": {
-      "date": "20261226",
+      "date": "20270102",
       "weekday": 6,
       "regime": "holiday-season",
-      "holiday": "Drugi dzień Bożego Narodzenia"
+      "holiday": null
     },
     "sunday": {
-      "date": "20261227",
+      "date": "20270103",
       "weekday": 0,
       "regime": "holiday-season",
       "holiday": null
@@ -73,7 +73,6 @@
     "54": "54",
     "102": "102",
     "103": "103",
-    "104": "104",
     "107": "107",
     "108": "108",
     "112": "112",
@@ -83,32 +82,29 @@
     "F": "F",
     "N1": "N1",
     "N2": "N2",
-    "S1": "S1",
-    "S2": "S2",
-    "S3": "S3",
     "Z": "Z"
   },
   "counts": {
     "stops": 1355,
-    "routes": 53,
+    "routes": 52,
     "transfers": 3166,
     "days": {
       "workday": {
-        "patterns": 353,
-        "trips": 2670,
-        "bytes": 309077,
+        "patterns": 347,
+        "trips": 2445,
+        "bytes": 299794,
         "overtaking": 0
       },
       "saturday": {
-        "patterns": 250,
-        "trips": 1270,
-        "bytes": 193457,
+        "patterns": 267,
+        "trips": 1490,
+        "bytes": 204423,
         "overtaking": 0
       },
       "sunday": {
-        "patterns": 250,
-        "trips": 1270,
-        "bytes": 193455,
+        "patterns": 248,
+        "trips": 1238,
+        "bytes": 192550,
         "overtaking": 0
       }
     }
@@ -120,9 +116,9 @@
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 53,
+    "routesTotal": 52,
     "keys": 0,
-    "updated": "20261221",
+    "updated": "20261228",
     "source": null
   }
 }

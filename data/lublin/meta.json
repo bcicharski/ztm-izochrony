@@ -1,15 +1,15 @@
 {
   "city": "lublin",
-  "generated": "2026-12-21T11:56:15.553Z",
+  "generated": "2026-12-28T13:12:29.608Z",
   "feedEndDate": "20270301",
   "dates": {
-    "workday": "20261222",
+    "workday": "20261229",
     "saturday": "20270102",
-    "sunday": "20261227"
+    "sunday": "20270103"
   },
   "dayInfo": {
     "workday": {
-      "date": "20261222",
+      "date": "20261229",
       "weekday": 2,
       "regime": "holiday-season",
       "holiday": null
@@ -18,11 +18,10 @@
       "date": "20270102",
       "weekday": 6,
       "regime": "holiday-season",
-      "holiday": null,
-      "avoidedHoliday": "Drugi dzień Bożego Narodzenia"
+      "holiday": null
     },
     "sunday": {
-      "date": "20261227",
+      "date": "20270103",
       "weekday": 0,
       "regime": "holiday-season",
       "holiday": null
@@ -111,25 +110,25 @@
   },
   "counts": {
     "stops": 1336,
-    "routes": 76,
+    "routes": 75,
     "transfers": 3385,
     "days": {
       "workday": {
-        "patterns": 704,
-        "trips": 5099,
-        "bytes": 416246,
+        "patterns": 655,
+        "trips": 4328,
+        "bytes": 354444,
         "overtaking": 0
       },
       "saturday": {
         "patterns": 453,
         "trips": 3006,
-        "bytes": 235064,
+        "bytes": 235027,
         "overtaking": 0
       },
       "sunday": {
         "patterns": 362,
         "trips": 2202,
-        "bytes": 198900,
+        "bytes": 198866,
         "overtaking": 0
       }
     }
@@ -141,9 +140,9 @@
   },
   "delays": {
     "routes": 0,
-    "routesTotal": 76,
+    "routesTotal": 75,
     "keys": 0,
-    "updated": "20261221",
+    "updated": "20261228",
     "source": null
   }
 }
